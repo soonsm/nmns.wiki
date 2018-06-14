@@ -8,7 +8,11 @@ TODO: 회원가입 및 로그인 시 DB에 있는 값으로 로그인 해야 함
 TODO: 아래 에러 처리 해야 함<br />
 (node:11816) UnhandledPromiseRejectionWarning: Unhandled promise rejection (rejection id: 2): ReferenceError: newWebUser is not defined<br />
 (node:11816) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.<br />
-
+TODO: 프로파일 통해서 Local DB로 연동 할 수 있는 방법 구현<br />
+TODO: 로그인 시도 시 클라이언트 쿠키에 이메일 저장하여 다시 이메일 입력하지 않도록 하기<br />
+TODO: 로그인 실패 시 렌더링 data 추가하기<br />
+TODO: 회원가입 실패 시 렌더링 data 추가하기<br />
+TODO: 비밀번호 reset<br />
 
 ## email 전송 방법
 email 전송 수단 조사
