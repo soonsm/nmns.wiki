@@ -21,13 +21,13 @@
 
 ----------websocket request-----------
 
-*서버에서 socket.on("${요청위치}", function(data){console.log(data);}); 와 같이 접근
+* 서버에서 socket.on("${요청위치}", function(data){console.log(data);}); 와 같이 접근
 
-*서버 응답은 항상 {"type":"response", "status":${요청결과, boolean, 성공true 실패false}, "message":${실패일 경우 실패메시지, string, optional}, "data":${데이터}}로 이루어짐
+* 서버 응답은 항상 {"type":"response", "status":${요청결과, boolean, 성공true 실패false}, "message":${실패일 경우 실패메시지, string, optional}, "data":${데이터}}로 이루어짐
 
-*서버 푸시는 항상 {"type":"push", "status":${푸시 타입(알림, 공지사항 등), string}, "data":${데이터}}로 이루어짐
+* 서버 푸시는 항상 {"type":"push", "status":${푸시 타입(알림, 공지사항 등), string}, "data":${데이터}}로 이루어짐
 
-*아래 서버응답은 data부분만 표시
+* 아래 서버응답은 data부분만 표시
 
 * optional 표시가 없는 것은 required
 
