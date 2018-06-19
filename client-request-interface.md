@@ -34,7 +34,7 @@
 
 
 
-1. NoShow 조회
+**1. NoShow 조회**
 
  - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string, optional}, "mine":${내 노쇼만 볼것인지 여부, boolean, optional}}
  - ㄴ데이터에 contact와 mine 둘 중 하나는 반드시 존재
@@ -43,7 +43,7 @@
 
 
 
-2. NoShow 등록
+**2. NoShow 등록**
 
  - 요청 위치 : "add noshow", 데이터 : {"contact":${고객 모바일, string}, "name":${고객 이름, string, optional}, "date":${날짜, string, YYYYMMDD, optional}, "type":${매장 코멘트, string, optional}}
  - 응답 형식 : "data":{"contact":${등록한 고객 모바일, string}, "name":${등록한 고객 이름, string, optional}}
@@ -51,14 +51,14 @@
 
 
 
-3. NoShow 삭제
+**3. NoShow 삭제**
 
  - 요청 위치 : "delete noshow", 데이터 : {"contact":${고객 모바일, string}, "date":${날짜, string, YYYYMMDD, optional}}
  - 응답 형식 : "data":{"contact":${삭제된 고객 모바일, string}}
 
 
 
-3.5. 매장정보 조회
+**3.5. 매장정보 조회**
 
  - 요청 위치 : "get info", 데이터 없음
  - 응답 형식 : "data":{"auth":${인증단계, string}, "title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
@@ -66,32 +66,32 @@
 
 
 
-4. 매장정보 수정
+**4. 매장정보 수정**
 
  - 요청 위치 : "update info", 데이터 : {"title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
  - 응답 형식 : "data":{요청 데이터 중에서 반영 실패 항목을 그대로 수록}
 
 
 
- 4-1. 매니저 추가
+** 4-1. 매니저 추가**
  - 요청 위치 : "add manager", 데이터 : {"name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
  - 응답 형식 : 데이터 없이 응답
 
- 4-2. 매니저 수정
+** 4-2. 매니저 수정**
  - 요청 위치 : "update manager", 데이터 : {"originalName":${원래 매니저 이름, string}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
  - ㄴ 변경되지 않으면 원래것 그대로 전달됨. 확인 : 매니저 이름 변경 가능? 매니저 키 존재?
  - 응답 형식 : 데이터 없이 응답
 
- 4-3. 매니저 삭제
+** 4-3. 매니저 삭제**
  - 요청 위치 : "delete manager", 데이터 : {"name":${매니저 이름, string}}
  - 응답 형식 : 데이터 없이 응답
 
- 4-4. 매니저 조회
+** 4-4. 매니저 조회**
  - 요청 위치 : "get manager", 데이터 : 데이터 없음(모든 매니저 조회만 가능)
  - 응답 형식 : "data":[{"name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
 
-5. 비밀번호 변경
+**5. 비밀번호 변경**
  - 요청 위치 : "update password", 데이터 : {"password":${변경할 패스워드, string}}
  - 응답 형식 : 데이터 없이 응답
 
@@ -99,47 +99,47 @@
 (위 5가지는 이메일 인증 전에도 가능)
 
 
-6. 예약 추가
+**6. 예약 추가**
 
  - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : 데이터 없이 응답
-** 예약은 key 뭘로?
+* 예약은 key 뭘로?
 
 
-7. 예약 수정
+**7. 예약 수정**
 
  - 요청 위치 : "update reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
 
 
-8. 예약 삭제
+**8. 예약 삭제**
 
  - 요청 위치 : "delete reserv", 데이터 : {"contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : 데이터 없이 응답
 
 
-9. 예약 및 일정 조회
+**9. 예약 및 일정 조회**
 
  - 요청 위치 : "get reserv", 데이터 : {"from":${조회 시작 일자, string, YYYYMMDD}, "to":${조회 종료 일자, string, YYYYMMDD}}
  - 응답 형식 : "data":[{"type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "date":${해당 일자, string, YYYYMMDD}, "time":${해당 시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
 
 
-10. 알림 조회(로그인 후 처음 요청)
+**10. 알림 조회(로그인 후 처음 요청)**
 
  - 요청 위치 : "get noti", 데이터 : 없음
  - 응답 형식 : 서버 푸시 응답과 동일
 
 
-11. 알림 삭제
+**11. 알림 삭제(확인 완료했다는 의미)**
 
  - 요청 위치 : "delete noti", 데이터 : {"target":${알림 key, string}}
  - 응답 형식 : 데이터 없이 응답
 
 
-12. 고객 조회
+**12. 고객 조회**
 
  - 요청 위치 : "get customer", 데이터 : {"contact":${고객 모바일, string, optional}, "name":${고객 이름, string, optional}}
  - ㄴ고객 모바일과 고객 이름중 하나 필수
@@ -148,22 +148,29 @@
 
 
 
-13. 알림톡 정보 조회
+**13. 알림톡 정보 조회**
  - 요청 위치 : "get alrim", 데이터 없음
  - 응답 형식 : "data":{"title":${매장명, string, optional}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string, optional}, "alrimUseYn":${알림톡 사용여부, boolean}}
 
 
 
-14. 알림톡 정보 수정
+**14. 알림톡 정보 수정**
  - 요청 위치 : "update alrim", 데이터 : {"title":${매장명, string}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string}, "alrimUseYn":${알림톡 사용여부, boolean}}
  - 응답 형식 : "data":{반영에 실패한 항목만 넣음}
 
 
 
-14. 일정 추가
+**15. 일정 추가**
+ - 요청 위치 : "add task", 데이터 : {"name":${일정이름, string}, "date":${일정 날짜, string, YYYYMMDD}, "time":${일정 시간, stirng, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
+ - 응답 형식 : 데이터 없이 응답
 
-15. 일정 삭제
+**16. 일정 삭제**
+ - 요청 위치 : "delete task", 데이터 : {"name":${일정이름, string}, "date":${일정 날짜, string, YYYYMMDD}, "time":${일정 시간, stirng, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}}
+ - 응답 형식 : 데이터 없이 응답
 
-16. 일정 수정
 
+**17. 일정 수정**
+ - 요청 위치 : "add task", 데이터 : {"name":${일정이름, string}, "date":${일정 날짜, string, YYYYMMDD}, "time":${일정 시간, stirng, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
+ - 응답 형식 : 데이터 없이 응답
+*일정 key?
 
