@@ -32,11 +32,15 @@
 * optional 표시가 없는 것은 required
 
 
+
+
 1. NoShow 조회
 
  - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string, optional}, "mine":${내 노쇼만 볼것인지 여부, boolean, optional}}
  - ㄴ데이터에 contact와 mine 둘 중 하나는 반드시 존재
  - 응답 형식 : "data":[{"contact":${고객 모바일, string}, "name":${고객 이름, string, optional}, "date":${날짜, string, YYYYMMDD}, "type":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}]
+
+
 
 
 2. NoShow 등록
@@ -45,16 +49,28 @@
  - 응답 형식 : "data":{"contact":${등록한 고객 모바일, string}, "name":${등록한 고객 이름, string, optional}}
 
 
+
+
 3. NoShow 삭제
 
  - 요청 위치 : "delete noshow", 데이터 : {"contact":${고객 모바일, string}, "date":${날짜, string, YYYYMMDD, optional}}
  - 응답 형식 : "data":{"contact":${삭제된 고객 모바일, string}}
 
 
+
+3.5. 매장정보 조회
+
+ - 요청 위치 : "get info", 데이터 없음
+ - 응답 형식 : "data":{"auth":${인증단계, string}, "title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
+ - 인증 단계 도메인 정의 필요
+
+
+
 4. 매장정보 수정
 
- - 요청 위치 : "update info", 데이터 : {"title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "cancelDue":${취소가능 시간, number, 시간 단위, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
+ - 요청 위치 : "update info", 데이터 : {"title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
  - 응답 형식 : "data":{요청 데이터 중에서 반영 실패 항목을 그대로 수록}
+
 
 
  4-1. 매니저 추가
@@ -131,7 +147,18 @@
  - 조회된 내용이 없어도 빈 객체로 줘야함
 
 
-13. 알림톡 정보 수정
+
+13. 알림톡 정보 조회
+ - 요청 위치 : "get alrim", 데이터 없음
+ - 응답 형식 : "data":{"title":${매장명, string, optional}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string, optional}, "alrimUseYn":${알림톡 사용여부, boolean}}
+
+
+
+14. 알림톡 정보 수정
+ - 요청 위치 : "update alrim", 데이터 : {"title":${매장명, string}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string}, "alrimUseYn":${알림톡 사용여부, boolean}}
+ - 응답 형식 : "data":{반영에 실패한 항목만 넣음}
+
+
 
 14. 일정 추가
 
