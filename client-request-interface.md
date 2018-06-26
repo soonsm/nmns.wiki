@@ -103,20 +103,20 @@
 
  - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
- - 응답 형식 : 데이터 없이 응답
-* 예약은 key 뭘로?
+ - 응답 형식 : {"key": ${예약키}}
+* 예약은 key 뭘로? -> 서버에서 자동 생성
 
 
 **7. 예약 수정**
 
- - 요청 위치 : "update reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
+ - 요청 위치 : "update reserv", 데이터 : {"key": ${예약키}, "name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
 
 
 **8. 예약 삭제**
 
- - 요청 위치 : "delete reserv", 데이터 : {"contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}}
+ - 요청 위치 : "delete reserv", 데이터 : {"key": ${예약키}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : 데이터 없이 응답
 
@@ -124,7 +124,7 @@
 **9. 예약 및 일정 조회**
 
  - 요청 위치 : "get reserv", 데이터 : {"from":${조회 시작 일자, string, YYYYMMDD}, "to":${조회 종료 일자, string, YYYYMMDD}}
- - 응답 형식 : "data":[{"type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "date":${해당 일자, string, YYYYMMDD}, "time":${해당 시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
+ - 응답 형식 : "data":[{"key": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "date":${해당 일자, string, YYYYMMDD}, "time":${해당 시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
 
 
 **10. 알림 조회(로그인 후 처음 요청)**
