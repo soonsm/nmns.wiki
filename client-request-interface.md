@@ -124,7 +124,7 @@
 **9. 예약 및 일정 조회**
 
  - 요청 위치 : "get reserv", 데이터 : {"from":${조회 시작 일자, string, YYYYMMDD}, "to":${조회 종료 일자, string, YYYYMMDD}}
- - 응답 형식 : "data":[{"key": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "date":${해당 일자, string, YYYYMMDD}, "time":${해당 시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
+ - 응답 형식 : "data":[{"key": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "date":${해당 일자, string, YYYYMMDD}, "time":${해당 시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 **key**, string}, "etc":${부가정보, string, optional}}
 
 
 **10. 알림 조회(로그인 후 처음 요청)**
