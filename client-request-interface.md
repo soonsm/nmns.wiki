@@ -39,7 +39,7 @@
  - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string, optional}, "mine":${내 노쇼만 볼것인지 여부, boolean, optional}}
  - ㄴ데이터에 contact와 mine 둘 중 하나는 반드시 존재
  - 응답 형식 : "data":[{"contact":${고객 모바일, string}, "name":${고객 이름, string, optional}, "date":${날짜, string, YYYYMMDD}, "type":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}]
-
+-> 수정된 응답 형식: "data":[{"noShowKey":${고객 모바일 해쉬값}, "name":${고객 이름, string, optional}, "lastNoShowDate":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}]
 
 
 
@@ -47,6 +47,9 @@
 
  - 요청 위치 : "add noshow", 데이터 : {"contact":${고객 모바일, string}, "name":${고객 이름, string, optional}, "date":${날짜, string, YYYYMMDD, optional}, "type":${매장 코멘트, string, optional}}
  - 응답 형식 : "data":{"contact":${등록한 고객 모바일, string}, "name":${등록한 고객 이름, string, optional}}
+
+-> 수정된 요청 데이터 : {"contact":${고객 모바일, string}, "name":${고객 이름, string, optional},"noShowCase":${매장 코멘트, string, optional}}
+-> 수정된 응답 형식 : "data":{"noShowKey":${등록한 고객 모바일 해쉬값, string}, "name":${등록한 고객 이름, string, optional}, "lastNoShowDate":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional}}
 
 
 
