@@ -118,7 +118,7 @@
  - 요청 위치 : "update reserv", 데이터 : {"key": ${예약키, string}, "name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "start":${예약 시작일시, string, YYYYMMDDHHMM}, "end":${예약 종료일시, string, YYYYMMDDHHMM}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
 
-- 수정된 요청 데이터 : {"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string, optional}, "etc":${부가정보, string, optional}
+- 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string, optional}, "etc":${부가정보, string, optional}}
 - 수정된 응답 형식 : 없음(status = true이면 성공, 실패면 false)
 
 **8. 예약 삭제(이 API 폐기)**
