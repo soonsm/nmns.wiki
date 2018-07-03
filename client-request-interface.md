@@ -153,7 +153,7 @@
 
  - 요청 위치 : "get customer", 데이터 : {"contact":${고객 모바일, string, optional}, "name":${고객 이름, string, optional}}
  - ㄴ고객 모바일과 고객 이름중 하나 필수
- - 응답 형식 : "data":{"totalNoShow":${총 노쇼 횟수, number, optional}, "myNoShow":${내 매장 노쇼 횟수, number, optional}, "time":${마지막예약시간, HHMMHHMM, string, optional}, "isAllDay":${마지막예약이 하루종일인지, boolean, optional}, "manager":${마지막 담당자, string, optional}, "color":${마지막 담당자 색깔, string, #RRGGBB, optional}, "contents":${마지막 입력 시술내용, string, optional}, "etc":${부가정보, string, optional}}
+ - 응답 형식 : "data":{"totalNoShow":${총 노쇼 횟수, number, optional}, "myNoShow":${내 매장 노쇼 횟수, number, optional}, "start":${마지막예약의 예약시작시간, HHmm, string, optional}, "end":${마지막예약의 예약종료시간, HHmm, string, optional} "isAllDay":${마지막예약이 하루종일인지, boolean, optional}, "manager":${마지막 담당자, string, optional}, "color":${마지막 담당자 색깔, string, #RRGGBB, optional}, "contents":${마지막 입력 시술내용, string, optional}, "etc":${부가정보, string, optional}}
  - 조회된 내용이 없어도 빈 객체로 줘야함
 
 
