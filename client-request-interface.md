@@ -113,15 +113,15 @@
  - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : {"key": ${예약키}}
-- 수정된 요청 데이터 : {"type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string, optional}, "etc":${부가정보, string, optional}
+- 수정된 요청 데이터 : {"type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
 - 수정된 응답 데이터 : {"id": ${예약키}}
 
 **7. 예약 수정(구현 완료)**
 
- - 요청 위치 : "update reserv", 데이터 : {"key": ${예약키, string}, "name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "start":${예약 시작일시, string, YYYYMMDDHHMM}, "end":${예약 종료일시, string, YYYYMMDDHHMM}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
+ - 요청 위치 : "update reserv", 데이터 : {"key": ${예약키, string}, "name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "start":${예약 시작일시, string, YYYYMMDDHHMM}, "end":${예약 종료일시, string, YYYYMMDDHHMM}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}}
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
 
-- 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string, optional}, "etc":${부가정보, string, optional}}
+- 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}}
 - 수정된 응답 형식 : 없음(status = true이면 성공, 실패면 false)
 - status: NOSHOW로 해서 주면 자동으로 노쇼 리스트에 반영됨
 
@@ -134,7 +134,7 @@
 **9. 예약 및 일정 조회(구현 완료)**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}}]
+ - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}}]
 * allday일 경우 end 없어도 됨(nono 있어야 돼)
 
 **10. 알림 조회(로그인 후 처음 요청)**
