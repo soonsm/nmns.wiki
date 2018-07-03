@@ -170,16 +170,16 @@
 
 
 
-**15. 일정 추가**
+**15. 일정 추가(예약 추가 API 사용하면 됨)**
  - 요청 위치 : "add task", 데이터 : {"name":${일정이름, string}, "start":${일정 시작일시, string, YYYYMMDDHHmm}, "end":${일정 종료일시, stirng, YYYYMMDDHHmm, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
  - 응답 형식 : "data":{"key":${일정 key, string}}
 
-**16. 일정 삭제**
+**16. 일정 삭제(예약 수정 API 사용하면 됨)**
  - 요청 위치 : "delete task", 데이터 : {"key":${일정 key, string}}
  - 응답 형식 : 데이터 없이 응답
 
 
-**17. 일정 수정**
+**17. 일정 수정(예약 수정 API 사용하면 됨)**
  - 요청 위치 : "add task", 데이터 : {"key":${일정 key,string}, "name":${일정이름, string}, "start":${일정 시작일시, string, YYYYMMDDHHmm}, "end":${일정 종료일시, stirng, YYYYMMDDHHmm, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
  - 응답 형식 : 데이터 없이 응답
 *일정 key
