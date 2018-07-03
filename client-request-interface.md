@@ -82,22 +82,21 @@
 
 
 
-** 4-1. 매니저 추가**
+** 4-1. 매니저 추가(구현 완료)**
  - 요청 위치 : "add manager", 데이터 : {"name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
- - 응답 형식 : {"key": ${매니저 키}}
+ - 응답 형식 : {"id": ${매니저 키}}
 
-** 4-2. 매니저 수정**
- - 요청 위치 : "update manager", 데이터 : {"key": ${매니저 키}, "originalName":${원래 매니저 이름, string}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
- - ㄴ 변경되지 않으면 원래것 그대로 전달됨. 확인 : 매니저 이름 변경 가능? 매니저 키 존재?
- - 응답 형식 : 데이터 없이 응답
+** 4-2. 매니저 수정(구현 완료)**
+ - 요청 위치 : "update manager", 데이터 : {"id": ${매니저 키}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
+ - 응답 형식 : 없음(status = true이면 성공, 실패면 false)
 
-** 4-3. 매니저 삭제**
- - 요청 위치 : "delete manager", 데이터 : {"key": ${매니저 키}, "name":${매니저 이름, string}}
- - 응답 형식 : 데이터 없이 응답
+** 4-3. 매니저 삭제(구현 완료)**
+ - 요청 위치 : "delete manager", 데이터 : {"id": ${매니저 키}}
+ - 응답 형식 : 없음(status = true이면 성공, 실패면 false)
 
-** 4-4. 매니저 조회**
+** 4-4. 매니저 조회(완료)**
  - 요청 위치 : "get manager", 데이터 : 데이터 없음(모든 매니저 조회만 가능)
- - 응답 형식 : "data":[{"key": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
+ - 응답 형식 : "data":[{"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
 
 **5. 비밀번호 변경**
