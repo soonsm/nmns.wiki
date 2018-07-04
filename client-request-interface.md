@@ -83,16 +83,16 @@
 
 
 ** 4-1. 매니저 추가(구현 완료)**
- - 요청 위치 : "add manager", 데이터 : {"name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
+ - 요청 위치 : "add manager", 데이터 : {"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
  - 응답 형식 : {"id": ${매니저 키}}
 
 ** 4-2. 매니저 수정(구현 완료)**
  - 요청 위치 : "update manager", 데이터 : {"id": ${매니저 키}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
- - 응답 형식 : 없음(status = true이면 성공, 실패면 false)
+ - 응답 형식 : {"id": ${매니저 키}}
 
 ** 4-3. 매니저 삭제(구현 완료)**
  - 요청 위치 : "delete manager", 데이터 : {"id": ${매니저 키}}
- - 응답 형식 : 없음(status = true이면 성공, 실패면 false)
+ - 응답 형식 : {"id": ${매니저 키}}
 
 ** 4-4. 매니저 조회(완료)**
  - 요청 위치 : "get manager", 데이터 : 데이터 없음(모든 매니저 조회만 가능)
@@ -112,7 +112,7 @@
  - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
  - 응답 형식 : {"key": ${예약키}}
-- 수정된 요청 데이터 : {"type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
+- 수정된 요청 데이터 : {"id": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
 - 수정된 응답 데이터 : {"id": ${예약키}}
 
 **7. 예약 수정(구현 완료)**
@@ -121,7 +121,7 @@
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
 
 - 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}}
-- 수정된 응답 형식 : 없음(status = true이면 성공, 실패면 false)
+- 수정된 응답 형식 : {"id": ${예약키}}
 - status: NOSHOW로 해서 주면 자동으로 노쇼 리스트에 반영됨
 
 **8. 예약 삭제(이 API 폐기)**
