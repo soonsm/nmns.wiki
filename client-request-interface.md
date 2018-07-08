@@ -99,9 +99,9 @@
  - 응답 형식 : "data":[{"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
 
-**5. 비밀번호 변경**
+**5. (완료)비밀번호 변경**
  - 요청 위치 : "update password", 데이터 : {"password":${변경할 패스워드, string}}
- - 응답 형식 : 데이터 없이 응답
+ - 응답 형식 : status = true이면 성공, false이면 실패(message에 실패 원인 나옴)
 
 
 (위 5가지는 이메일 인증 전에도 가능)
