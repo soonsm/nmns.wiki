@@ -67,47 +67,48 @@
 
 
 
-**3.5. 매장정보 조회**
+**(서버 구현 완료)3.5. 매장정보 조회**
 
  - 요청 위치 : "get info", 데이터 없음
- - 응답 형식 : "data":{"authStatus":${인증단계, string, BEFORE_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)}, "shopName":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
- - 인증 단계 도메인 정의 필요
+ - 응답 형식 : "data":{email, authStatus(BEFORE_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)), emailAuthToken(이메일인증토큰), password, numOfWrongPassword, bizBeginTime(영업시작시간 HHmm), bizEndTime(영업종료시간, HHmm), accountStatus(0-정상, 1-lock), signUpdate(가입일 YYYYMMDD), shopName(상호), bizType(업종), 
+alrimTalkInfo = {useYn: 'N',
+            callbackPhone: null,
+            cancelDue: '3시간',
+            notice: '예약시간을 지켜주세요.'}}
+
+**(서버 구현 완료)4. 매장정보 수정**
+
+ - 요청 위치 : "update info", 데이터 : {shopName(옵션), bizBeginTime(옵션), bizEndTime(옵션), bizType(옵션)} 
+ - 응답 형식 : status = true, false로 결과 확인
 
 
 
-**4. 매장정보 수정**
-
- - 요청 위치 : "update info", 데이터 : {"title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
- - 응답 형식 : "data":{요청 데이터 중에서 반영 실패 항목을 그대로 수록}
-
-
-
-** 4-1. 매니저 추가(구현 완료)**
+**(서버 구현 완료) 4-1. 매니저 추가**
  - 요청 위치 : "add manager", 데이터 : {"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
  - 응답 형식 : {"id": ${매니저 키}}
 
-** 4-2. 매니저 수정(구현 완료)**
+**(서버 구현 완료) 4-2. 매니저 수정**
  - 요청 위치 : "update manager", 데이터 : {"id": ${매니저 키}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
  - 응답 형식 : {"id": ${매니저 키}}
 
-** 4-3. 매니저 삭제(구현 완료)**
+**(서버 구현 완료) 4-3. 매니저 삭제**
  - 요청 위치 : "delete manager", 데이터 : {"id": ${매니저 키}}
  - 응답 형식 : {"id": ${매니저 키}}
 
-** 4-4. 매니저 조회(완료)**
+**(서버 구현 완료) 4-4. 매니저 조회**
  - 요청 위치 : "get manager", 데이터 : 데이터 없음(모든 매니저 조회만 가능)
  - 응답 형식 : "data":[{"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
 
-**5. (완료)비밀번호 변경**
+**(서버 구현 완료)5.비밀번호 변경**
  - 요청 위치 : "update password", 데이터 : {"password":${변경할 패스워드, string}}
  - 응답 형식 : status = true이면 성공, false이면 실패(message에 실패 원인 나옴)
 
 
-(위 5가지는 이메일 인증 전에도 가능)
+(위 5가지는 이메일 인증 전에도 가능) - (서버 구현 완료)
 
 
-**6. 예약 추가(구현 완료)**
+**(서버 구현 완료)6. 예약 추가(구현 완료)**
 
  - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
  - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
@@ -115,7 +116,7 @@
 - 수정된 요청 데이터 : {"id": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
 - 수정된 응답 데이터 : {"id": ${예약키}}
 
-**7. 예약 수정(구현 완료)**
+**(서버 구현 완료)7. 예약 수정(구현 완료)**
 
  - 요청 위치 : "update reserv", 데이터 : {"key": ${예약키, string}, "name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "start":${예약 시작일시, string, YYYYMMDDHHMM}, "end":${예약 종료일시, string, YYYYMMDDHHMM}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}}
  - 응답 형식 : "data":{반영 실패한 부분만 담아서 보냄}
@@ -131,7 +132,7 @@
  - 응답 형식 : 데이터 없이 응답
  - 폐기 사유: 예약 수정을 통해서 삭제 할 수 있음
 
-**9. 예약 및 일정 조회(구현 완료)**
+**(서버 구현 완료)9. 예약 및 일정 조회**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
  - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}}], **"holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]**
