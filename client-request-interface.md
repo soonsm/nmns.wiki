@@ -159,15 +159,16 @@ alrimTalkInfo = {useYn: 'N',
 
 
 
-**13. 알림톡 정보 조회**
+**(서버 구현 완료)13. 알림톡 정보 조회**
  - 요청 위치 : "get alrim", 데이터 없음
- - 응답 형식 : "data":{"title":${매장명, string, optional}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string, optional}, "alrimUseYn":${알림톡 사용여부, boolean}}
+ - 응답 형식 : "data":{"useYn: ${사용여부 Y, N}", "cancelDue": ${취소 가능시간, ex: 3시간}, "callbackPhone": ${취소알림톡 받을 폰}, ${"notice":알림톡 전송 시 안내 메시지}}
 
 
 
-**14. 알림톡 정보 수정**
- - 요청 위치 : "update alrim", 데이터 : {"title":${매장명, string}, "cancelDue":${취소가능 시간, number, 분 단위, optional}, "contact":${매장용 전화번호, string}, "alrimUseYn":${알림톡 사용여부, boolean}}
- - 응답 형식 : "data":{반영에 실패한 항목만 넣음}
+**(서버 구현 완료)14. 알림톡 정보 수정**
+ - 요청 위치 : "update alrim", 데이터 : "data":{"useYn: ${사용여부 Y, N optional}", "cancelDue": ${취소 가능시간, ex: 3시간 optional}, "callbackPhone": ${취소알림톡 받을 폰 optional}, ${"notice":알림톡 전송 시 안내 메시지 optional}}
+ - 응답 형식 : status로 확인(true/false)
+ - 특이사항 : useYn이 N에서 Y로 바꿀 때는 callbackPhone이 DB에 저장되어 있는 값이 있거나 update 요청에 반드시 있어야 함
 
 
 
