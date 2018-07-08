@@ -34,7 +34,7 @@
 
 
 
-**1. NoShow 조회**
+**(서버 구현 완료)1. NoShow 조회**
 
  - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string, optional}, "mine":${내 노쇼만 볼것인지 여부, boolean, optional}}
  - ㄴ데이터에 contact와 mine 둘 중 하나는 반드시 존재
@@ -46,7 +46,7 @@
 
 
 
-**2. NoShow 등록**
+**(서버 구현 완료)2. NoShow 등록**
 
  - 요청 위치 : "add noshow", 데이터 : {"contact":${고객 모바일, string}, "name":${고객 이름, string, optional}, "date":${날짜, string, YYYYMMDD, optional}, "type":${매장 코멘트, string, optional}}
  - 응답 형식 : "data":{"contact":${등록한 고객 모바일, string}, "name":${등록한 고객 이름, string, optional}}
@@ -58,7 +58,7 @@
 
 
 
-**3. NoShow 삭제**
+**(서버 구현 완료)3. NoShow 삭제**
 
  - 요청 위치 : "delete noshow", 데이터 : {"contact":${고객 모바일, string}, "date":${날짜, string, YYYYMMDD, optional}}
  - 응답 형식 : "data":{"contact":${삭제된 고객 모바일, string}}
