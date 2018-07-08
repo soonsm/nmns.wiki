@@ -70,7 +70,7 @@
 **3.5. 매장정보 조회**
 
  - 요청 위치 : "get info", 데이터 없음
- - 응답 형식 : "data":{"auth":${인증단계, string}, "title":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
+ - 응답 형식 : "data":{"authStatus":${인증단계, string, BEFORE_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)}, "shopName":${매장이름, string, optional}, "operatingHours":${영업시간, string, HHMMHHMM, optional}, "bizType":${업종, string, optional}, ...} (추가 예정)
  - 인증 단계 도메인 정의 필요
 
 
