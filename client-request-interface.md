@@ -187,7 +187,7 @@ alrimTalkInfo = {useYn: 'N',
 *일정 key
 *일정 종료 일시는 하루종일 일때는 없어도 됨
 
-**18. 예약 간략정보 조회(노쇼 추가용)**
+**(서버구현완료)18. 예약 간략정보 조회(노쇼 추가용)**
  - 요청 위치 : "get summary", 데이터 : {"start" : ${조회 시작일시, string, YYYYMMDD, optional}, "end" : ${조회 종료일시, string, YYYYMMDD, optional}, "contact":${고객전화번호, string, optional}, "name":${고객이름, string, optional}}
  - 응답 형식 : "data" : [{"id":${예약key, string}, "name":${고객이름, string, optional}, "contact":${고객전화번호, string}, "start":${예약 시작일시, string, YYYYMMDDHHmm}, "contents":${예약내용, string, optional}, "status":${현재 예약상태, string, 도메인은 9번 참조}}]
  - 삭제된 예약은 주지 않아야함
