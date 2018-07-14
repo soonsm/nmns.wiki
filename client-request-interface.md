@@ -194,7 +194,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 데이터가 모두 없으면 전체 예약정보 조회
 
 
-**19. 예약 간략정보 수정**
+**19. 예약 간략정보 수정(예약 수정 API 사용하면 됨)**
  - 요청 위치 : "update summary", 데이터 : {"id":${예약key, string}, "status":${변경할 예약상태, string, 도메인은 9번 참조}}
  - 응답 형식 : "data":{"id":${예약key, string}}
 
