@@ -197,3 +197,7 @@ alrimTalkInfo = {useYn: 'N',
 **19. 예약 간략정보 수정**
  - 요청 위치 : "update summary", 데이터 : {"id":${예약key, string}, "status":${변경할 예약상태, string, 도메인은 9번 참조}}
  - 응답 형식 : "data":{"id":${예약key, string}}
+
+**(서버구현완료)20. 이메일 인증 재요청**
+ - 요청 위치 : "send verification", 데이터 : 없음
+ - 응답 형식 : 없음, status로 판별
