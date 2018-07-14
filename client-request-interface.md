@@ -42,7 +42,7 @@
 
 - 수정된 요청 데이터: {"contact":${고객 모바일, string}, "mineOnly":${내 노쇼만 볼것인지 여부, boolean}}
 - contact 필수
-- 수정된 응답 형식: "data":[{"noShowKey":${고객 모바일 해쉬값}, "contact":${요청 데이터의 contact} "name":${고객 이름, string, optional}, "noShowCount": ${노쇼 카운트}, "lastNoShowDate":${날짜, string, YYYYMMDD}, "noShowCaseList":[${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}, "mine: ${내 매장 노쇼이지 여부, true, false}"]]
+- 수정된 응답 형식: "data":[{"noShowKey":${고객 모바일 해쉬값}, "contact":${요청 데이터의 contact} "name":${고객 이름, string, optional}, "noShowCount": ${노쇼 카운트}, "lastNoShowDate":${날짜, string, YYYY-MM-DD}, "noShowCaseList":[${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}, "mine: ${내 매장 노쇼이지 여부, true, false}"]]
 
 
 
