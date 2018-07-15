@@ -176,4 +176,6 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : 없음, status로 판별
 
 **21. 고객 정보 조회(자동완성용)**
- - 
+ - 요청 위치 : "get customer info", 데이터 없음 (empty object)
+ - 응답 형식 : "data" : [{"contact":${고객전화번호, string}, "name":${고객이름, string, optional}]
+ - 고객 이름이 없는 경우도 있을 수 있음(예약할때 이름 비우고 넣은 경우에도 기 입력 정보로 포함)
