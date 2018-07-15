@@ -126,12 +126,6 @@ alrimTalkInfo = {useYn: 'N',
 - status: NOSHOW로 해서 주면 자동으로 노쇼 리스트에 반영됨
 - 수정해야할 필요가 있는 property만 넣어서 주기!!
 
-**8. 예약 삭제(이 API 폐기)**
-
- - 요청 위치 : "delete reserv", 데이터 : {"key": ${예약키, string}}
- - 응답 형식 : 데이터 없이 응답
- - 폐기 사유: 예약 수정을 통해서 삭제 할 수 있음
-
 **(서버 구현 완료)9. 예약 및 일정 조회**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
@@ -171,33 +165,15 @@ alrimTalkInfo = {useYn: 'N',
  - 특이사항 : useYn이 N에서 Y로 바꿀 때는 callbackPhone이 DB에 저장되어 있는 값이 있거나 update 요청에 반드시 있어야 함
 
 
-
-**15. 일정 추가(예약 추가 API 사용하면 됨)**
- - 요청 위치 : "add task", 데이터 : {"name":${일정이름, string}, "start":${일정 시작일시, string, YYYYMMDDHHmm}, "end":${일정 종료일시, stirng, YYYYMMDDHHmm, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
- - 응답 형식 : "data":{"key":${일정 key, string}}
-
-**16. 일정 삭제(예약 수정 API 사용하면 됨)**
- - 요청 위치 : "delete task", 데이터 : {"key":${일정 key, string}}
- - 응답 형식 : 데이터 없이 응답
-
-
-**17. 일정 수정(예약 수정 API 사용하면 됨)**
- - 요청 위치 : "add task", 데이터 : {"key":${일정 key,string}, "name":${일정이름, string}, "start":${일정 시작일시, string, YYYYMMDDHHmm}, "end":${일정 종료일시, stirng, YYYYMMDDHHmm, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${일정 내용, string, optional}}
- - 응답 형식 : 데이터 없이 응답
-*일정 key
-*일정 종료 일시는 하루종일 일때는 없어도 됨
-
 **(서버구현완료)18. 예약 간략정보 조회(노쇼 추가용)**
  - 요청 위치 : "get summary", 데이터 : {"start" : ${조회 시작일시, string, YYYYMMDD, optional}, "end" : ${조회 종료일시, string, YYYYMMDD, optional}, "contact":${고객전화번호, string, optional}, "name":${고객이름, string, optional}}
  - 응답 형식 : "data" : [{"id":${예약key, string}, "name":${고객이름, string, optional}, "contact":${고객전화번호, string}, "start":${예약 시작일시, string, YYYYMMDDHHmm}, "contents":${예약내용, string, optional}, "status":${현재 예약상태, string, 도메인은 9번 참조}}]
  - 삭제된 예약은 주지 않아야함
  - 요청 데이터가 모두 없으면 전체 예약정보 조회
 
-
-**19. 예약 간략정보 수정(예약 수정 API 사용하면 됨)**
- - 요청 위치 : "update summary", 데이터 : {"id":${예약key, string}, "status":${변경할 예약상태, string, 도메인은 9번 참조}}
- - 응답 형식 : "data":{"id":${예약key, string}}
-
 **(서버구현완료)20. 이메일 인증 재요청**
  - 요청 위치 : "send verification", 데이터 : 없음
  - 응답 형식 : 없음, status로 판별
+
+**21. 고객 정보 조회(자동완성용)**
+ - 
