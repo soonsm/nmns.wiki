@@ -36,14 +36,11 @@
 
 **1. NoShow 조회**
 
- - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string}, "mine":${내 노쇼만 볼것인지 여부, boolean, optional}}
- - ㄴ데이터에 contact와 mine 둘 중 하나는 반드시 존재
+ - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string}, "mineOnly":${내 노쇼만 볼것인지 여부, boolean, optional}}
+ - ㄴ데이터에 contact는 반드시 존재
  - 응답 형식 : "data":{"summary":{"contact":${고객 모바일, string}, "noShowCount": ${노쇼 카운트, int}, "lastNoShowDate":${날짜, string, YYYY-MM-DD, optional}}, "detail:[{"id":${노쇼ID, string}, "date":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}}]
  - 노쇼 카운트가 없으면 0으로 보내줘야함
 
-
-- 수정된 응답 형식: "data":[{"contact":${요청 데이터의 contact} "name":${고객 이름, string, optional}, "noShowCaseList":[${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}, "mine: ${내 매장 노쇼이지 여부, true, false}"]]
-- contact 필수
 
 
 **2. NoShow 등록**
