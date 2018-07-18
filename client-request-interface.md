@@ -34,16 +34,16 @@
 
 
 
-**1. NoShow 조회**
+**(서버구현완료)1. NoShow 조회**
 
  - 요청 위치 : "get noshow", 데이터 : {"contact":${고객 모바일, string}, "mineOnly":${내 노쇼만 볼것인지 여부, boolean, optional}}
  - ㄴ데이터에 contact는 반드시 존재
- - 응답 형식 : "data":{"summary":{"contact":${고객 모바일, string}, "noShowCount": ${노쇼 카운트, int}, "lastNoShowDate":${날짜, string, YYYY-MM-DD, optional}}, "detail:[{"id":${노쇼ID, string}, "date":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}}]
+ - 응답 형식 : "data":{"summary":{"contact":${고객 모바일, string}, "noShowCount": ${노쇼 카운트, int}, "lastNoShowDate":${날짜, string, YYYY-MM-DD, optional}}, "detail:[{"id":${노쇼ID, string}, "lastNoShowDate":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}}]
  - 노쇼 카운트가 없으면 0으로 보내줘야함
 
 
 
-**2. NoShow 등록**
+**2.(서버구현완료) NoShow 등록**
 
  - 요청 위치 : "add noshow", 데이터 : {"id":${노쇼 ID, string}, "contact":${고객 모바일, string}, "name":${고객 이름, string, optional},"noShowCase":${매장 코멘트, string, optional}, **_"date":${노쇼 날짜, string, YYYYMMDD}_**}
  - 응답 형식 : "data":{"id":${노쇼 ID(요청한대로), string}, "contact":${고객 모바일(요청한대로), string}, "name":${등록한 고객 이름, string, optional}, "noShowCount": ${노쇼 카운트}, "lastNoShowDate":${날짜, string, YYYYMMDD}]}
@@ -51,7 +51,7 @@
 
 
 
-**3. NoShow 삭제**
+**(서버구현완료)3. NoShow 삭제**
 
  - 요청 위치 : "delete noshow", 데이터 : {"id":${노쇼ID, string}}
  - 응답 형식 : "data":없음(status = true이면 성공, 실패면 false)
