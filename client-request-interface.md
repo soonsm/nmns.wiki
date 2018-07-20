@@ -25,7 +25,8 @@
 
 * 서버 응답은 항상 {"type":"response", "status":${요청결과, boolean, 성공true 실패false}, "message":${실패일 경우 실패메시지, string, optional}, "data":${데이터}}로 이루어짐
 
-* 서버 푸시는 항상 {"type":"push", "status":${푸시 타입(알림, 공지사항 등), string}, "data":${데이터}}로 이루어짐
+* 서버 푸시는 항상 {"type":"push", "data":{"title":${푸시 제목, string}, "body":${푸시 내용, string, optional}}}로 이루어짐
+* 서버 푸시는 주는 위치 "message"임
 
 * 아래 서버응답은 data부분만 표시
 
