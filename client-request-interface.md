@@ -25,8 +25,8 @@
 
 * 서버 응답은 항상 {"type":"response", "status":${요청결과, boolean, 성공true 실패false}, "message":${실패일 경우 실패메시지, string, optional}, "data":${데이터}}로 이루어짐
 
-* 서버 푸시는 항상 {"type":"push", "data":{"id":${푸시 id, string}, "title":${푸시 제목, string}, "body":${푸시 내용, string, optional}}}로 이루어짐
-* 서버 푸시는 주는 위치 "message"임. id, title 필수
+* 서버 푸시는 항상 {"type":"push", "data":[{"id":${푸시 id, string}, "title":${푸시 제목, string}, "body":${푸시 내용, string, optional}}]}로 이루어짐
+* 서버 푸시는 주는 위치 "message"임. id, title 필수(클라이언트 구현 완료)
 
 * 아래 서버응답은 data부분만 표시
 
@@ -121,13 +121,13 @@ alrimTalkInfo = {useYn: 'N',
  - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW}}], **"holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]**
 
 
-**10. 알림 조회(로그인 후 처음 요청)**
+**10. 알림 조회(로그인 후 처음 요청)(클라이언트 구현 완료)**
 
  - 요청 위치 : "get noti", 데이터 : 없음
  - 응답 형식 : 서버 푸시 응답과 동일
 
 
-**11. 알림 삭제(확인 완료했다는 의미)**
+**11. 알림 삭제(확인 완료했다는 의미)(클라이언트 구현 완료)**
 
  - 요청 위치 : "delete noti", 데이터 : {"id":${알림 key, string}}
  - 응답 형식 : 데이터 없이 응답
