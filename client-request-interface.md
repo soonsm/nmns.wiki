@@ -128,7 +128,7 @@ alrimTalkInfo = {useYn: 'N',
 
 **11. 알림 삭제(확인 완료했다는 의미)**
 
- - 요청 위치 : "delete noti", 데이터 : {"target":${알림 key, string}}
+ - 요청 위치 : "delete noti", 데이터 : {"id":${알림 key, string}}
  - 응답 형식 : 데이터 없이 응답
 
 
