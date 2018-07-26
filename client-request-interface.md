@@ -110,6 +110,7 @@ alrimTalkInfo = {useYn: 'N',
 - 수정된 요청 데이터 : {"id": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string, optional}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
 - 수정된 응답 데이터 : {"id": ${예약키}}
 - type 이 R(예약)이면 contact 필수, T(일정)이면 name 필수
+
 **(서버 구현 완료)7. 예약 수정(구현 완료)**
 
  - 요청 위치 : "update reserv"
