@@ -172,4 +172,8 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data" : {"id":${요청시 받은 id, string}, "query":${요청시 받은 전화번호 혹은 이름, string, optional}, "result":{[{"contact":${고객전화번호, string}, "name":${고객이름, string, optional}]}
  - 고객 이름이 없는 경우도 있을 수 있음(예약할때 이름 비우고 넣은 경우에도 기 입력 정보로 포함)
  - **contact와 name 둘 중 하나는 반드시 포함**
+
+22. 팁 정보 조회
+ - 요청 위치 : "get tips", 데이터 : 없음
+ - 응답 형식 : "data":[{"title":${팁 제목, string}, "body":${팁 내용, string}}]
  
