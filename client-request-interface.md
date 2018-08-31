@@ -177,3 +177,6 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : "get tips", 데이터 : 없음
  - 응답 형식 : "data":[{"title":${팁 제목, string}, "body":${팁 내용, string}}]
  
+23. 피드백 등록
+ - 요청 위치 : "submit feedback", 데이터 : {"data":${피드백 내용, string}}
+ - 응답 불필요
