@@ -31,6 +31,7 @@
 * 서버 푸시는 항상 {"type":"push", "data":[{"id":${푸시 id, string}, "title":${푸시 제목, string}, "body":${푸시 내용, string, optional}, "data" : ${푸시에 필요한 데이터, object, optional}}]}로 이루어짐
 * 서버 푸시는 주는 위치 "message"임. id, title 필수(클라이언트 구현 완료)
 * 서버 푸시에서 예약 취소에 대한 실시간 처리인 경우, response.data.data : {"type":"cancel reserv"(고정), "id":${예약 id, string}, "manager":${해당 예약 담당자 id, string}}
+* 클릭시 url연결해야 하는 경우, response.data.data:{"url":${연결할 url(프로토콜 포함), string}}
 * 아래 서버응답은 data부분만 표시
 
 * optional 표시가 없는 것은 required
