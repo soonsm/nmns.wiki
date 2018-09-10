@@ -187,4 +187,19 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : "get alrim history", 데이터 : {"start":${조회 시작일자, YYYYMMDD, string, optional}, "end":${조회 종료일자, YYYYMMDD, string, optional}, "contact":${보낸 연락처, string, optional}}
  - 응답 형식 : "data":[{"date":${전송 일시, YYYYMMDDHHmm, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "contents": ${알림톡 내용, string, optional}}]
  - 취소알림이나 예약알림이나 상관없이 전송일시 내림차순 정렬 / 취소알림일 경우 매장이름을 고객이름에 넣어줌
+ - 요청 데이터 없으면 전체 조회
 
+25. 고객 목록 조회
+ - 요청 위치 : "get customer list", 데이터 : {"name":${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "manager":${마지막담당자 id, string, optional}}
+ - 응답 형식 : "data":[{"name": ${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "reservCount":${총 예약 횟수, **number**}, "totalNoShow":${총 노쇼횟수, number}, "myNoShow":${내 매장 노쇼횟수, number}, "managerName":${마지막 담당자 이름, string, optional}, "managerColor":${마지막 담당자 색깔 '#RRGGBB'형식, string, optional}, "etc":${고객메모, string, optional}, "history":[{"date":${예약일시, YYYYMMDDHHmm, string}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, "contents":${예약내용, string, optional}}]}]
+ - 고객은 마지막 방문일시 내림차순으로 정렬
+ - 고객별 히스토리도 방문일시 내림차순으로 정렬
+ - history 없으면 빈 array 줘야함
+ - number항목 숫자로 줘야함(없으면 0)
+ - 응답에서 담당자 id아니고 이름과 색깔임(삭제 고려)
+ - 요청 데이터 없으면 해당 항목 전체 조회
+
+26. 고객 추가
+ - 요청 위치 : "add customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "manager":${마지막담당자id, string, optional}, "etc":${고객메모, string, optional}}
+ - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
+ - 요청에 manager id 없을수도 있음. name, contact는 없으면 빈칸으로 줌.
