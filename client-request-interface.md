@@ -182,3 +182,9 @@ alrimTalkInfo = {useYn: 'N',
 23. 피드백 등록
  - 요청 위치 : "submit feedback", 데이터 : {"data":${피드백 내용, string}}
  - 응답 불필요
+
+24. 알림톡 이력 조회
+ - 요청 위치 : "get alrim history", 데이터 : {"start":${조회 시작일자, YYYYMMDD, string, optional}, "end":${조회 종료일자, YYYYMMDD, string, optional}, "contact":${보낸 연락처, string, optional}}
+ - 응답 형식 : "data":[{"date":${전송 일시, YYYYMMDDHHmm, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "contents": ${알림톡 내용, string, optional}}]
+ - 취소알림이나 예약알림이나 상관없이 전송일시 내림차순 정렬 / 취소알림일 경우 매장이름을 고객이름에 넣어줌
+
