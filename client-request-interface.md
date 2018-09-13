@@ -190,14 +190,14 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 데이터 없으면 전체 조회
 
 25. 고객 목록 조회
- - 요청 위치 : "get customer list", 데이터 : {"name":${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}}
+ - 요청 위치 : "get customer list", 데이터 : {"type":${검색타입, string}, "target":${검색어, string, optional}}
  - 응답 형식 : "data":[{"name": ${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "reservCount":${총 예약 횟수, **number**}, "totalNoShow":${총 노쇼횟수, number}, "myNoShow":${내 매장 노쇼횟수, number}, "etc":${고객메모, string, optional}, "history":[{"date":${예약일시, YYYYMMDDHHmm, string}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, "contents":${예약내용, string, optional}, "status":${예약상태, string}}]}]
  - 고객은 마지막 방문일시 내림차순으로 정렬
  - 고객별 히스토리도 방문일시 내림차순으로 정렬
  - history 없으면 빈 array 줘야함
  - number항목 숫자로 줘야함(없으면 0)
  - 응답에서 담당자 id아니고 이름과 색깔임(삭제 고려)
- - 요청 데이터 없으면 해당 항목 전체 조회
+ - 요청의 검색타입은 "all", "name", "contact", "manager"중 1가지(추가 가능)
 
 26. 고객 추가
  - 요청 위치 : "add customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "manager":${마지막담당자id, string, optional}, "etc":${고객메모, string, optional}}
