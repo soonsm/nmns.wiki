@@ -192,7 +192,7 @@ alrimTalkInfo = {useYn: 'N',
 25. 고객 목록 조회
  - 요청 위치 : "get customer list", 데이터 : {"type":${검색타입, string}, "target":${검색어, string, optional}}
  - 응답 형식 : "data":[{"name": ${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "reservCount":${총 예약 횟수, **number**}, "totalNoShow":${총 노쇼횟수, number}, "myNoShow":${내 매장 노쇼횟수, number}, "etc":${고객메모, string, optional}, "history":[{"date":${예약일시, YYYYMMDDHHmm, string}, "managerId":${담당자 id, string, optional}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, "contents":${예약내용, string, optional}, "status":${예약상태, string}}]}]
- - 고객은 마지막 방문일시 내림차순으로 정렬
+ - 고객은 이름 내림차순으로 정렬
  - 고객별 히스토리도 방문일시 내림차순으로 정렬
  - history 없으면 빈 array 줘야함
  - number항목 숫자로 줘야함(없으면 0)
