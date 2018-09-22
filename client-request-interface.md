@@ -200,6 +200,10 @@ alrimTalkInfo = {useYn: 'N',
  - 요청의 검색타입은 "all", "name", "contact", "manager"중 1가지(추가 가능)
 
 26. 고객 추가
- - 요청 위치 : "add customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "manager":${마지막담당자id, string, optional}, "etc":${고객메모, string, optional}}
+ - 요청 위치 : "add customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "etc":${고객메모, string, optional}}
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
  - 요청에 manager id 없을수도 있음. name, contact는 없으면 빈칸으로 줌.
+
+27. 고객정보 수정
+ - 요청 위치 : "update customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "etc":${고객메모, string, optional}}
+ - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
