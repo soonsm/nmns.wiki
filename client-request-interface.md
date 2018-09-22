@@ -201,7 +201,7 @@ alrimTalkInfo = {useYn: 'N',
 
 26. 고객 추가
  - 요청 위치 : "add customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "etc":${고객메모, string, optional}}
- - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
+ - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}, **"totalNoShow":${총 노쇼횟수, number, optional}**}
  - 요청에 manager id 없을수도 있음. name, contact는 없으면 빈칸으로 줌.
 
 27. 고객정보 수정
