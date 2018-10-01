@@ -141,9 +141,10 @@ alrimTalkInfo = {useYn: 'N',
 
 **12. 고객 조회**
 
- - 요청 위치 : "get customer", 데이터 : {"contact":${고객 모바일, string}}
+ - 요청 위치 : "get customer", 데이터 : {"name":${고객 이름, string, optional}, "contact":${고객 모바일, string}}
  - 응답 형식 : "data":{"contact":${고객 모바일, string}, "name":${고객이름, string, optional}, "totalNoShow":${총 노쇼 횟수, number, optional}, "myNoShow":${내 매장 노쇼 횟수, number, optional}, "isAllDay":${마지막예약이 하루종일인지, boolean, optional}, "manager":${마지막 담당자 id, string, optional}, "contents":${마지막 입력 시술내용, string, optional}, "etc":${부가정보, string, optional}}
  - 조회된 내용이 없어도 빈 객체로 줘야함
+ - 고객 이름이 있는 경우 고객이름&고객연락처 and조건으로 조회 / 없는 경우 고객 모바일로만 조회
 
 
 
