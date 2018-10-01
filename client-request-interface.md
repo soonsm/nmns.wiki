@@ -190,7 +190,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 데이터 없으면 전체 조회
 
 24-1. 고객별 알림톡 이력 조회
- - 요청 위치 : "get customer alrim", 데이터 : "contact":${보낸 연락처, string}}
+ - 요청 위치 : "get customer alrim", 데이터 : {"id":${고객 id, string}}
  - 응답 형식 : "data":[{"date":${전송 일시, YYYYMMDDHHmm, string}, "contents": ${알림톡 내용, string, optional}}]
  - 취소알림이나 예약알림이나 상관없이 전송일시 내림차순 정렬
 
@@ -213,4 +213,8 @@ alrimTalkInfo = {useYn: 'N',
 27. 고객정보 수정
  - 요청 위치 : "update customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "etc":${고객메모, string, optional}, "managerId":${매니저 아이디, string}}
  - 수정 한 고객의 모든 정보를 업로드 한다.
+ - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
+
+28. 고객 삭제
+ - 요청 위치 : "delete customer", 데이터 : {"id":${고객 id, string}}
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
