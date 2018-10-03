@@ -216,7 +216,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : "update customer", 데이터 : {"id":${고객 id, string}, "name":${고객 이름, string}, "contact":${고객 연락처, string}, "etc":${고객메모, string, optional}, "managerId":${매니저 아이디, string}}
  - 수정 한 고객의 모든 정보를 업로드 한다.
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}, "reason":${실패사유, string, optional}}
- - 응답의 실패사유는 "이미 이름과 연락처가 동일한 고객이 존재할 경우에만 세팅, 이 경우 반드시 "DUPLILCATED"로 세팅
+ - 응답의 실패사유는 "이미 이름과 연락처가 동일한 고객이 존재할 경우에만 세팅, 이 경우 반드시 "DUPLICATED"로 세팅
  - ㄴ 이렇게 세팅해서 줄 경우 클라이언트에서 유저에게 확인 절차 후 바로 27-1 고객정보 병합 요청을 보내도록 함
 
 27-1. 고객정보 병합
