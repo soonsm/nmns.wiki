@@ -9,7 +9,13 @@
 
 2. POST
  - /signup
-  회원가입 : 내역 추가하고 signin과 같은 방식으로 인증 처리
+  회원가입 : 
+ json object로 
+{"email":${회원 가입하는 이메일, string}, "password":${비밀번호, string}, "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}}
+로 전달함
+ - 응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
+ ㄴ 정상일때도 데이터 정상으로 해서 줘야함
+
  - /signin
   로그인 : 인증, 자동로그인 시 처리, 이후 메인 페이지로 이동
  - /resetPassword
