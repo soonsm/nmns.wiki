@@ -7,7 +7,8 @@
  - /error
   공통 에러페이지로 이동(렌더링 시 status code 넣어줘야 함)
  - /signup
-  회원가입 페이지로 이동함. **렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired 넣어주면 곧바로 3번째 가입완료 페이지로 이동함 **
+  회원가입 페이지로 이동함. 
+**렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired 넣어주면 곧바로 3번째 가입완료 페이지로 이동함 **
 
 2. POST
  - /signup
