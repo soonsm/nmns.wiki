@@ -242,3 +242,7 @@ alrimTalkInfo = {useYn: 'N',
 28. 고객 삭제
  - 요청 위치 : "delete customer", 데이터 : {"id":${고객 id, string}}
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
+
+29. 알림톡 재전송
+ - 요청 위치 : "resend alrimtalk", 데이터 : {"id":${예약 id, string}}
+ - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
