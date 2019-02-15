@@ -246,3 +246,9 @@ alrimTalkInfo = {useYn: 'N',
 29. 알림톡 재전송
  - 요청 위치 : "resend alrimtalk", 데이터 : {"id":${예약 id, string}}
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
+
+30. 공지사항 조회
+ - 요청 위치 : "get notice", 데이터 : {"page":${공지사항 조회용 페이지, number}}
+ - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD}}]
+ - 공지사항 응답은 등록일자 내림차순으로 줘야함
+ - 한 페이지당 최대 5개 (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
