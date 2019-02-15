@@ -8,7 +8,7 @@
   공통 에러페이지로 이동(렌더링 시 status code 넣어줘야 함)
  - /signup
   회원가입 페이지로 이동함. 
-**렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함**
+  렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
 
 2. POST
  - /signup
@@ -78,7 +78,7 @@
 **(서버 구현 완료)3.5. 매장정보 조회(클라이언트 완료)**
 
  - 요청 위치 : "get info", 데이터 없음
- - 응답 형식 : "data":{email, authStatus(BEFORE_EMAIL_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)), bizBeginTime(영업시작시간 HHmm), bizEndTime(영업종료시간, HHmm), signUpdate(가입일 YYYYMMDD), shopName(상호), bizType(업종), isFirstVisit(첫방문 여부, true, false), 
+ - 응답 형식 : "data":{email, authStatus(BEFORE_EMAIL_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)), bizBeginTime(영업시작시간 HHmm), bizEndTime(영업종료시간, HHmm), signUpdate(가입일 YYYYMMDD), shopName(상호), bizType(업종), isFirstVisit(첫방문 여부, true, false), **newAnnouncement(새로운 공지사항 갯수, number)**,
 alrimTalkInfo = {useYn: 'N',
             callbackPhone: null,
             cancelDue: '3시간',
@@ -248,7 +248,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
 
 30. 공지사항 조회
- - 요청 위치 : "get notice", 데이터 : {"page":${공지사항 조회용 페이지, number}}
+ - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number}}
  - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD}}]
  - 공지사항 응답은 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 5개 (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
