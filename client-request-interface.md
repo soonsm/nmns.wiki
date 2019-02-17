@@ -249,6 +249,6 @@ alrimTalkInfo = {useYn: 'N',
 
 30. 공지사항 조회
  - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number}}
- - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD}}]
+ - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD}, "isRead":${읽은 적이 있는지 여부, boolean}}]
  - 공지사항 응답은 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 5개 (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
