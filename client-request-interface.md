@@ -133,11 +133,14 @@ alrimTalkInfo = {useYn: 'N',
 - status: NOSHOW로 해서 주면 자동으로 노쇼 리스트에 반영됨
 - 노쇼로 하고 noShowCase가 있으면 그대로 반영. 노쇼일자는 예약의 시작일 기준
 
-**(서버 구현 완료)9. 예약 및 일정 조회(클라이언트 완료)**
+**(서버 구현 완료)9. 예약 조회(클라이언트 완료)**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}], **"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}**
+ - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]
 
+**9-1. 일정 조회**
+ - 요청 위치 : "get task", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
+ - 응답 형식 : "data":[{"id": ${예약키, string}, "name":${일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}]
 
 **10. 알림 조회(로그인 후 처음 요청)(클라이언트 구현 완료)**
 
