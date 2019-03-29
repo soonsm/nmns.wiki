@@ -109,7 +109,7 @@ alrimTalkInfo = {useYn: 'N',
 
 
 **(서버 구현 완료)5.비밀번호 변경(클라이언트 완료)**
- - 요청 위치 : "update password", 데이터 : {"password":${변경할 패스워드, string}}
+ - 요청 위치 : "update password", 데이터 : {**"currentPassword":${현재 패스워드, string}, "newPassword":${변경할 패스워드, string}**}
  - 응답 형식 : status = true이면 성공, false이면 실패(message에 실패 원인 나옴)
 
 
@@ -136,11 +136,11 @@ alrimTalkInfo = {useYn: 'N',
 **(서버 구현 완료)9. 예약 조회(클라이언트 완료)**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정)}, "name":${고객 이름 혹은 일정이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]
+ - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정) - 항상 R로 준다.}, "name":${고객 이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]
 
 **9-1. 일정 조회**
  - 요청 위치 : "get task", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 응답 형식 : "data":[{"date": ${일정 날짜, string, YYYYMMDD}, "task":[{"id": ${예약키, string}, "name":${일정이름, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "contents":${일정 내용, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}]}]
+ - 응답 형식 : "data":[{"date": ${일정 날짜, string, YYYYMMDD}, "task":[{"id": ${예약키, string}, "name":${일정이름, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isDone":${완료 여부, boolean}, "contents":${일정 내용, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}]}]
 
 **10. 알림 조회(로그인 후 처음 요청)(클라이언트 구현 완료)**
 
@@ -187,7 +187,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : 없음, status로 판별
 
 **21. 고객 정보 조회(자동완성용)(클라이언트 완료)**
- - 요청 위치 : "get customer info", 데이터 : {"id":${클라이언트로 그대로 넘겨줄 값, string}, "contact":${조회할 전화번호, string, optional}, "name":${조회할 고객이름, string, optional}}
+ - 요청 위치 : "get customer info", 데이터 : {**"target":${조회할 전화번호 혹은 고객이름, string, optional}, **"id":${클라이언트로 그대로 넘겨줄 값, string}, "contact":${조회할 전화번호, string, optional}, "name":${조회할 고객이름, string, optional}}
  - 응답 형식 : "data" : {"id":${요청시 받은 id, string}, "query":${요청시 받은 전화번호 혹은 이름, string, optional}, "result":{[{"contact":${고객전화번호, string}, "name":${고객이름, string, optional}]}
  - 고객 이름이 없는 경우도 있을 수 있음(예약할때 이름 비우고 넣은 경우에도 기 입력 정보로 포함)
  - **contact와 name 둘 중 하나는 반드시 포함**
@@ -252,6 +252,7 @@ alrimTalkInfo = {useYn: 'N',
 
 30. 공지사항 조회
  - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number, optional, default: 1}}
- - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD}, "isRead":${읽은 적이 있는지 여부, boolean}}]
+ - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}, **"type":${내용 타입, string, ANNOUNCEMENT - 공지사항, SCHEDULE_ADDED - 예약 추가, SCHEDULE_CANCELED - 예약 취소}**}]
  - 공지사항 응답은 등록일자 내림차순으로 줘야함
- - 한 페이지당 최대 5개 (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
+ - 한 페이지당 최대 **5개** (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
+** - 등록일자에 시간 추가됨. 내용 타입 추가됨. 도메인 참조. 한 페이지당 5개로 제한해서 줘야함.**
