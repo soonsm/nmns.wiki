@@ -78,7 +78,7 @@
 **(서버 구현 완료)3.5. 매장정보 조회(클라이언트 완료)**
 
  - 요청 위치 : "get info", 데이터 없음
- - 응답 형식 : "data":{email, authStatus(BEFORE_EMAIL_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)), bizBeginTime(영업시작시간 HHmm), bizEndTime(영업종료시간, HHmm), signUpdate(가입일 YYYYMMDD), shopName(상호), bizType(업종), isFirstVisit(첫방문 여부, true, false), **newAnnouncement(새로운 공지사항 갯수, number)**,
+ - 응답 형식 : "data":{email, authStatus(BEFORE_EMAIL_VERIFICATION(인증전), EMAIL_VERIFICATED(인증됨)), bizBeginTime(영업시작시간 HHmm), bizEndTime(영업종료시간, HHmm), signUpdate(가입일 YYYYMMDD), shopName(상호), bizType(업종), isFirstVisit(첫방문 여부, true, false), newAnnouncement(새로운 공지사항 갯수, number), **kakaotalk(카카오톡 연동여부, boolean), naver(네이버 연동여부, boolean),**
 alrimTalkInfo = {useYn: 'N',
             callbackPhone: null,
             cancelDue: '3시간',
