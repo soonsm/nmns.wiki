@@ -177,7 +177,7 @@ alrimTalkInfo = {useYn: 'N',
 
 
 **(서버구현완료)18. 예약 간략정보 조회(노쇼 추가용)(클라이언트 완료)**
- - 요청 위치 : "get summary", 데이터 : {"start" : ${조회 시작일시, string, YYYYMMDD, optional}, "end" : ${조회 종료일시, string, YYYYMMDD, optional}, "target":${고객 전화번호 혹은 고객이름, string, optional}, "contact":${고객전화번호, string, optional}, "name":${고객이름, string, optional}}
+ - 요청 위치 : "get summary", 데이터 : {"start" : ${조회 시작일시, string, YYYYMMDD, optional}, "end" : ${조회 종료일시, string, YYYYMMDD, optional}, "target":${고객 전화번호 혹은 고객이름, string}}
  - 응답 형식 : "data" : [{"id":${예약key, string}, "name":${고객이름, string, optional}, "contact":${고객전화번호, string}, "start":${예약 시작일시, string, YYYYMMDDHHmm}, "contents":${예약내용, string, optional}, "status":${현재 예약상태, string, 도메인은 9번 참조}}]
  - 삭제된 예약은 주지 않아야함
  - 요청 데이터가 모두 없으면 전체 예약정보 조회
@@ -187,7 +187,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : 없음, status로 판별
 
 **21. 고객 정보 조회(자동완성용)(클라이언트 완료)**
- - 요청 위치 : "get customer info", 데이터 : {**"target":${조회할 전화번호 혹은 고객이름, string, optional}, **"id":${클라이언트로 그대로 넘겨줄 값, string}, "contact":${조회할 전화번호, string, optional}, "name":${조회할 고객이름, string, optional}}
+ - 요청 위치 : "get customer info", 데이터 : {**"target":${조회할 전화번호 혹은 고객이름, string}, **"id":${클라이언트로 그대로 넘겨줄 값, string}}
  - 응답 형식 : "data" : {"id":${요청시 받은 id, string}, "query":${요청시 받은 전화번호 혹은 이름, string, optional}, "result":{[{"contact":${고객전화번호, string}, "name":${고객이름, string, optional}]}
  - 고객 이름이 없는 경우도 있을 수 있음(예약할때 이름 비우고 넣은 경우에도 기 입력 정보로 포함)
  - **contact와 name 둘 중 하나는 반드시 포함**
