@@ -267,3 +267,11 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":[{"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}]
  - 응답 데이터는 수정에 실패했을 경우에만 전체 원래 리스트를 준다.(성공하면 주지 않음)
  - 요청 데이터의 순서에 따라서 다시 정렬하여 저장 필요
+
+33. 메뉴 추가
+ - 요청 위치 : "add menu", 데이터 : {"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}
+ - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
+
+34. 메뉴 수정(단건)
+ - 요청 위치 : "update menu", 데이터 : {"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}
+ - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
