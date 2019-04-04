@@ -256,3 +256,14 @@ alrimTalkInfo = {useYn: 'N',
  - 공지사항 응답은 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 **5개** (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
 ** - 등록일자에 시간 추가됨. 내용 타입 추가됨. 도메인 참조. 한 페이지당 5개로 제한해서 줘야함.**
+
+31. 메뉴 리스트 조회
+ - 요청 위치 : "get menu list", 데이터  : 없음(한번에 전체 리스트 조회)
+ - 응답 형식 : "data":[{"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}]
+ - 응답 형식에 지정된 순서대로 주어야함
+
+32. 메뉴 리스트 수정
+ - 요청 위치 : "update menu list", 데이터 : [{"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}, **"action":${삭제 동작, string, "delete" 값으로 올 경우 삭제}**}]
+ - 응답 형식 : "data":[{"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}]
+ - 응답 데이터는 수정에 실패했을 경우에만 전체 원래 리스트를 준다.(성공하면 주지 않음)
+ - 요청 데이터의 순서에 따라서 다시 정렬하여 저장 필요
