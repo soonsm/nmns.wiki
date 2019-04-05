@@ -347,3 +347,8 @@ alrimTalkInfo = {useYn: 'N',
 42. 전체 메뉴 저장
 - 요청 위치 : 'set menu', 데이터: [{ 'id':${아이디, string}, 'name':${메뉴 이름, string}, 'priceCard':${카드 가격, number}, 'priceCash':${현금가, number}, 'priceMembership':${멤버십, number}, 'order':${보여지는 순서, number} }]
 - 응답 형식: 요청 데이터 그대로
+
+43. 매출 입력 데이터 조회 (매출 입력 화면에 보이는 데이터 가져오기)
+- 요청 위치 : 'get sale template', 데이터: {'reservationId' : ${예약 아이디, string}}
+- 응답 형식 : [{'item': ${예약 상세 화면에 있는 시술 이름, string}, 'customerId':${고객 아이디, string}, 'managerId':${담당자 아이디, string}, 'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number} }]
+- priceCard, priceCash, priceMembership의 경우는 item이 메뉴에 등록되어 있는 경우에 제공된다.
