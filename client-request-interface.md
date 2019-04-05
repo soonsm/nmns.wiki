@@ -281,10 +281,17 @@ alrimTalkInfo = {useYn: 'N',
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
 'priceStart' : ${조회에 포함 할 매출 최소 가격, number, optional}, 'priceEnd' : ${조회에 포함 할 매출 최대 가격, number, optional},
-'managerId' : ${담당자 아이디(특정 담당자의 매출에 대해 조회 할 때), string, optional}
+'managerId' : ${담당자 아이디(특정 담당자의 매출에 대해 조회 할 때), string, optional}}
 - 응답 형식 : 'data': [ 'id' : ${매출 id, string},  'type' : ${매출 종류, string, MU(멤버십 사용), SC(카드매출), SB(현금매출)},
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
 'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
+36. 예약건에 대한 매출 조회
+- 요청 위치 : 'get reserv sale', 데이터 : {'reservationId' : ${예약 아이디, string}}
+- 응답 형식 : 'data': [ 'id' : ${매출 id, string},  'type' : ${매출 종류, string, MU(멤버십 사용), SC(카드매출), SB(현금매출)},
+ 'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
+'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
+'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
+'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
