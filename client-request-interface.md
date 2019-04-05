@@ -276,7 +276,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : "update menu", 데이터 : {"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}
  - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
 
-35. 일별 매출 조회
+35. 매출 조회
  - 요청 위치 : 'get day sale', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
@@ -287,3 +287,4 @@ alrimTalkInfo = {useYn: 'N',
 'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
+
