@@ -322,6 +322,7 @@ alrimTalkInfo = {useYn: 'N',
 'date':${새 매출 날짜(YYYYMMDD), string, optional}, 'time':${새 매출 시간(hhmmss), string, optional}, 
 'payment':${새 매출 결제수단, CARD, CASH, MEMBERSHIP, string, optional}, 'price':${새 매출 가격, number, optional},
 'isDeleted':${삭제 여부, true 값만 가능, 삭제 할 때 이용}}
+- 응답 형식: 요청 데이타와 동일
 
 40. 멤버십 적립/멤버십 임의 수정(증/감)
 - 멤버십 적립: 돈을 내고 멤버십을 적립하는 경우
