@@ -316,7 +316,14 @@ alrimTalkInfo = {useYn: 'N',
 'item':${매출내용, string}, 'reservationId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
 'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
 
-39. 멤버십 적립/멤버십 임의 수정(증/감)
+39. 매출 내역 수정
+- 요청 위치 : 'modify sale', 데이터 : {'id':${변경 할 매출 아이디, string}, 'type':${새로운 매출 종류, SC, SB, MU, string, optional},
+'customerId':${새 고객 아이디, string, optional}, 'managerId':${새 담당자 아이디, string, optional}, 
+'date':${새 매출 날짜(YYYYMMDD), string, optional}, 'time':${새 매출 시간(hhmmss), string, optional}, 
+'payment':${새 매출 결제수단, CARD, CASH, MEMBERSHIP, string, optional}, 'price':${새 매출 가격, number, optional},
+'isDeleted':${삭제 여부, true 값만 가능, 삭제 할 때 이용}}
+
+40. 멤버십 적립/멤버십 임의 수정(증/감)
 - 멤버십 적립: 돈을 내고 멤버십을 적립하는 경우
 - 멤버십 임의 수정: 매장에서 고객에게 멤버십을 환불해주거나, 멤버십 적립 시 오기입으로 인해 수정이 필요 할 때 사용
 - 요청 위치 : 'add membership', 데이터: {'type':${종류, MA(적립), MI(증가), MD(감소), string}, 
@@ -328,3 +335,4 @@ alrimTalkInfo = {useYn: 'N',
 'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string}, 
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}} 
+
