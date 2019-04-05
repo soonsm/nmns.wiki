@@ -277,7 +277,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
 
 35. 매출 조회(카드매출/현금매출/멤버십 적립)
- - 요청 위치 : 'get day sale', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
+ - 요청 위치 : 'get sale list', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
 'priceStart' : ${조회에 포함 할 매출 최소 가격, number, optional}, 'priceEnd' : ${조회에 포함 할 매출 최대 가격, number, optional},
