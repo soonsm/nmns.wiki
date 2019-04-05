@@ -340,3 +340,10 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}} 
 
+41. 전체 메뉴 리스트 조회
+- 요청 위치 : 'get menu', 데이터: 없음
+- 응답 형식: 'data': [{ 'id':${아이디, string}, 'name':${메뉴 이름, string}, 'priceCard':${카드 가격, number}, 'priceCash':${현금가, number}, 'priceMembership':${멤버십, number}, 'order':${보여지는 순서, number} }]
+
+42. 전체 메뉴 저장
+- 요청 위치 : 'set menu', 데이터: [{ 'id':${아이디, string}, 'name':${메뉴 이름, string}, 'priceCard':${카드 가격, number}, 'priceCash':${현금가, number}, 'priceMembership':${멤버십, number}, 'order':${보여지는 순서, number} }]
+- 응답 형식: 요청 데이터 그대로
