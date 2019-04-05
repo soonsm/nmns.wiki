@@ -297,7 +297,7 @@ alrimTalkInfo = {useYn: 'N',
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
 37. 멤버십 증감 내역 조회(멤버십 적립, 멤버십 수정(증감), 멤버십 사용)
-- 요청 위치 : 'get membership history', 데이터 : {'customerId', ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
+- 요청 위치 : 'get membership history', 데이터 : {'customerId': ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
 - 응답 형식 : 'data': [ 'id' : ${id, string}, 'customerId' : ${멤버십을 소유한 고객 아이디, string},
 'type' : ${종류, string, MA(멤버십 적립), MU(멤버십 사용), MI(멤버십 수정 증가), MD(멤버십 수정 감소)},
 'date' : ${날짜(YYYYMMDD), string}, 'time' : ${시간(hhmmss), string}, 
@@ -305,3 +305,13 @@ alrimTalkInfo = {useYn: 'N',
 'item' : ${멤버십 증감 내용, string}, 'payment' : ${멤버십 적립 결제수단(CASH, CARD), string, optional}, 
 'price' : ${ 멤버십 적립 시 계산한 금액, number, optional}, 'membershipChange' : ${멤버십 증감 값, number}
 'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}]
+
+38. 매출 내역 추가
+- 요청 위치 : 'add sale', 데이터 : {'type':${매출 종류, SC(카드), SB(현금), MU(멤버십 사용), string}, 
+'customerId':${매출을 일으킨 고객 아이디, string}, 'item':${매출내용, string}, 
+'reservationId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
+'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
+- 응답 형식: 'data':{'id':${매출 아이디}, 'date':${매출 날짜(YYYYMMDD), string}, 'time':${매출시간(hhmmss), string},
+'type':${매출 종류, SC(카드), SB(현금), MU(멤버십 사용), string}, 'customerId':${매출을 일으킨 고객 아이디, string}, 
+'item':${매출내용, string}, 'reservationId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
+'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
