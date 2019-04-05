@@ -276,7 +276,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : "update menu", 데이터 : {"id":${메뉴 id, string}, "name":${메뉴 이름, string}, "cashPrice":${정가(현금가), number}, "cardPrice":${정가(카드가), number}, "memberPrice":${회원가, number}}
  - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
 
-35. 매출 조회
+35. 매출 조회(카드매출/현금매출/멤버십 적립)
  - 요청 위치 : 'get day sale', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
@@ -288,10 +288,20 @@ alrimTalkInfo = {useYn: 'N',
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
-36. 예약건에 대한 매출 조회
+36. 예약건에 대한 매출 조회(카드매출/현금매출)
 - 요청 위치 : 'get reserv sale', 데이터 : {'reservationId' : ${예약 아이디, string}}
 - 응답 형식 : 'data': [ 'id' : ${매출 id, string},  'type' : ${매출 종류, string, MU(멤버십 사용), SC(카드매출), SB(현금매출)},
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
 'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
+
+37. 멤버십 증감 내역 조회(멤버십 적립, 멤버십 수정(증감), 멤버십 사용)
+- 요청 위치 : 'get membership history', 데이터 : {'customerId', ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
+- 응답 형식 : 'data': [ 'id' : ${id, string}, 'customerId' : ${멤버십을 소유한 고객 아이디, string},
+'type' : ${종류, string, MA(멤버십 적립), MU(멤버십 사용), MI(멤버십 수정 증가), MD(멤버십 수정 감소)},
+'date' : ${날짜(YYYYMMDD), string}, 'time' : ${시간(hhmmss), string}, 
+'reservationId' : ${멤버십 사용인 경우 연관된 예약 아이디, string, optional},
+'item' : ${멤버십 증감 내용, string}, 'payment' : ${멤버십 적립 결제수단(CASH, CARD), string, optional}, 
+'price' : ${ 멤버십 적립 시 계산한 금액, number, optional}, 'membershipChange' : ${멤버십 증감 값, number}
+'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}]
