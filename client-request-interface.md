@@ -277,55 +277,48 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":{"id":${요청시 전달한 id, string}}
 
 35. 매출 조회(카드매출/현금매출/멤버십 적립)
- - 요청 위치 : 'get sale list', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
+ - 요청 위치 : 'get sales list', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
+'scheduleId' : ${매출과 연관된 예약 아이디, string},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
 'priceStart' : ${조회에 포함 할 매출 최소 가격, number, optional}, 'priceEnd' : ${조회에 포함 할 매출 최대 가격, number, optional},
 'managerId' : ${담당자 아이디(특정 담당자의 매출에 대해 조회 할 때), string, optional}}
 - 응답 형식 : 'data': [ 'id' : ${매출 id, string},  
-'type' : ${매출 종류, string, SALE_CARD(카드), SALE_CASH(현금), MEMBERSHIP_USE(멤버십 사용)},
+'type' : ${매출 종류, string, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용)},
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
-'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
+'scheduleId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
 36. 예약건에 대한 매출 조회(카드매출/현금매출)
-- 요청 위치 : 'get reserv sale', 데이터 : {'reservationId' : ${예약 아이디, string}}
+- 요청 위치 : 'get reserv sales', 데이터 : {'scheduleId' : ${예약 아이디, string}}
 - 응답 형식 : 'data': [ 'id' : ${매출 id, string},  
-'type' : ${매출 종류, string, SALE_CARD(카드), SALE_CASH(현금), MEMBERSHIP_USE(멤버십 사용)},
+'type' : ${매출 종류, string, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용)},
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
-'reservationId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
+'scheduleId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
 37. 멤버십 증감 내역 조회(멤버십 적립, 멤버십 수정(증감), 멤버십 사용)
 - 요청 위치 : 'get membership history', 데이터 : {'customerId': ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
 - 응답 형식 : 'data': [ 'id' : ${id, string}, 'customerId' : ${멤버십을 소유한 고객 아이디, string},
-'type' : ${종류, string, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), MEMBERSHIP_USER(사용)},
+'type' : ${종류, string, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), MEMBERSHIP(사용)},
 'date' : ${날짜(YYYYMMDD), string}, 'time' : ${시간(hhmmss), string}, 
-'reservationId' : ${멤버십 사용인 경우 연관된 예약 아이디, string, optional},
+'scheduleId' : ${멤버십 사용인 경우 연관된 예약 아이디, string, optional},
 'item' : ${멤버십 증감 내용, string}, 'payment' : ${멤버십 적립 결제수단(CASH, CARD), string, optional}, 
 'price' : ${ 멤버십 적립 시 계산한 금액, number, optional}, 'membershipChange' : ${멤버십 증감 값, number}
 'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}]
 
-38. 매출 내역 추가
-- 요청 위치 : 'add sale', 데이터 : {'type':${매출 종류, SALE_CARD(카드), SALE_CASH(현금), MEMBERSHIP_USE(멤버십 사용), string}, 
+38. 매출 내역 저장(추가 및 수정)
+- 요청 위치 : 'add sales', 데이터 : {'id':${매출 아이디}, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 'item':${매출내용, string}, 
-'reservationId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
+'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
 'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
 - 응답 형식: 'data':{'id':${매출 아이디}, 'date':${매출 날짜(YYYYMMDD), string}, 'time':${매출시간(hhmmss), string},
-'type':${매출 종류, SALE_CARD(카드), SALE_CASH(현금), MEMBERSHIP_USE(멤버십 사용), string}, 
+'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 
-'item':${매출내용, string}, 'reservationId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
+'item':${매출내용, string}, 'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
 'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
-
-39. 매출 내역 수정
-- 요청 위치 : 'modify sale', 데이터 : {'id':${변경 할 매출 아이디, string}, 'type':${새로운 매출 종류, SALE_CARD, SALE_CASH, MEMBERSHIP_USE, string, optional},
-'customerId':${새 고객 아이디, string, optional}, 'managerId':${새 담당자 아이디, string, optional}, 
-'date':${새 매출 날짜(YYYYMMDD), string, optional}, 'time':${새 매출 시간(hhmmss), string, optional}, 
-'payment':${새 매출 결제수단, CARD, CASH, MEMBERSHIP, string, optional}, 'price':${새 매출 가격, number, optional},
-'isDeleted':${삭제 여부, true 값만 가능, 삭제 할 때 이용}}
-- 응답 형식: 요청 데이타와 동일
 
 40. 멤버십 적립/멤버십 임의 수정(증/감)
 - 멤버십 적립: 돈을 내고 멤버십을 적립하는 경우
@@ -340,15 +333,8 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}} 
 
-41. 전체 메뉴 리스트 조회
-- 요청 위치 : 'get menu', 데이터: 없음
-- 응답 형식: 'data': [{ 'id':${아이디, string}, 'name':${메뉴 이름, string}, 'priceCard':${카드 가격, number}, 'priceCash':${현금가, number}, 'priceMembership':${멤버십, number}, 'order':${보여지는 순서, number} }]
-
-42. 전체 메뉴 저장
-- 요청 위치 : 'set menu', 데이터: [{ 'id':${아이디, string}, 'name':${메뉴 이름, string}, 'priceCard':${카드 가격, number}, 'priceCash':${현금가, number}, 'priceMembership':${멤버십, number}, 'order':${보여지는 순서, number} }]
-- 응답 형식: 요청 데이터 그대로
 
 43. 매출 입력 데이터 조회 (매출 입력 화면에 보이는 데이터 가져오기)
-- 요청 위치 : 'get sale template', 데이터: {'reservationId' : ${예약 아이디, string}}
+- 요청 위치 : 'get sales template', 데이터: {'scheduleId' : ${예약 아이디, string}}
 - 응답 형식 : [{'item': ${예약 상세 화면에 있는 시술 이름, string}, 'customerId':${고객 아이디, string}, 'managerId':${담당자 아이디, string}, 'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number} }]
 - priceCard, priceCash, priceMembership의 경우는 item이 메뉴에 등록되어 있는 경우에 제공된다.
