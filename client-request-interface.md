@@ -317,12 +317,12 @@ alrimTalkInfo = {useYn: 'N',
 - 요청 위치 : 'save sales', 데이터 : {'id':${매출 아이디, optional}, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 'item':${매출내용, string}, 
 'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
-'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
+'price': ${결제 금액, number}}
 - 응답 형식: 'data':{'id':${매출 아이디}, 'date':${매출 날짜(YYYYMMDD), string}, 'time':${매출시간(hhmmss), string},
 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 
 'item':${매출내용, string}, 'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
-'payment': ${결제수단, CASH, CARD, MEMBERSHIP, string}, 'price': ${결제 금액, number}}
+'price': ${결제 금액, number}}
 - 요청 데이터에 id가 없으면 매출 내역을 추가한다.
 - 요청 데이터에 id가 있으면 기존 매출 내역을 업데이트 한다.
 40. 멤버십 적립/멤버십 임의 수정(증/감)
