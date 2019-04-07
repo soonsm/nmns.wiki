@@ -290,7 +290,7 @@ alrimTalkInfo = {useYn: 'N',
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
 
-36. 예약건에 대한 매출 조회(카드매출/현금매출)
+36. 예약건에 대한 매출 조회
 - 요청 위치 : 'get reserv sales', 데이터 : {'scheduleId' : ${예약 아이디, string}}
 - 요청 데이터의 예약 아이디로 조회되는 매출 내역이 있는 경우와 없는 경우 응답 데이터가 달라진다.
 - 매출 내역이 존재 하는 경우 응답 : 'data': [ 'id' : ${매출 id, string},  
