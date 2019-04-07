@@ -118,17 +118,16 @@ alrimTalkInfo = {useYn: 'N',
 
 **(서버 구현 완료)6. 예약 추가(구현 완료)(클라이언트 완료)**
 
- - 요청 위치 : "add reserv", 데이터 : {"name":${고객이름, string, optional}, "contact":${고객 모바일, string}, "date":${예약일, string, YYYYMMDD}, "time":${예약시간, string, HHMMHHMM, optional}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술 정보, string, optional}, "manager":${담당 매니저 이름, string}, "etc":${부가정보, string, optional}}
- - ㄴ 하루종일 true 이면 예약시간 없고, 예약시간 있으면 하루종일 데이터 없음 혹은 false
- - 응답 형식 : {"key": ${예약키}}
-- 수정된 요청 데이터 : {"id": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string, optional}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}
-- 수정된 응답 데이터 : {"id": ${예약키}}
+ - 요청 위치 : "add reserv"
+- 요청 데이터 : {"id": ${예약키}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string, optional}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional},
+**contentList: ${시술 혹은 일정 리스트, array[string], optional}**
+- 응답 데이터 : {"id": ${예약키}}
 - type 이 R(예약)이면 contact 필수, T(일정)이면 name 필수
 
 **(서버 구현 완료)7. 예약 수정(구현 완료)**
 
  - 요청 위치 : "update reserv"
- - 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **optional**}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string, optional}, "contact":${고객 전화번호, string, **optional**}, "start":${시작일시, string, YYYYMMDDHHmm, **optional**}, "end":${종료일시, string, YYYYMMDDHHmm, **optional**}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}, **_"noShowCase":${노쇼케이스, string, optional}_**}
+ - 수정된 요청 데이터 : {"id": ${예약키, string}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **optional**}, "type":${예약/일정 구분, string, R(예약)/T(일정), optional, default: R}, "name":${고객 이름 혹은 일정이름, string, optional}, "contact":${고객 전화번호, string, **optional**}, "start":${시작일시, string, YYYYMMDDHHmm, **optional**}, "end":${종료일시, string, YYYYMMDDHHmm, **optional**}, "isAllDay":${하루종일여부, boolean, optional}, **"contentList":${시술 혹은 일정 리스트, array[string], optional}**, "manager":${담당 매니저 id, string, optional}, "etc":${부가정보, string, optional}, **_"noShowCase":${노쇼케이스, string, optional}_**}
 - 수정된 응답 형식 : {"id": ${예약키}}
 - status: NOSHOW로 해서 주면 자동으로 노쇼 리스트에 반영됨
 - 노쇼로 하고 noShowCase가 있으면 그대로 반영. 노쇼일자는 예약의 시작일 기준
@@ -136,11 +135,11 @@ alrimTalkInfo = {useYn: 'N',
 **(서버 구현 완료)9. 예약 조회(클라이언트 완료)**
 
  - 수정된 요청 위치 : "get reserv", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정) - 항상 R로 준다.}, "name":${고객 이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, "contents":${시술정보, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]
+ - 수정된 응답 형식 : "data":[{"id": ${예약키, string}, "type":${예약/일정 구분, string, R(예약)/T(일정) - 항상 R로 준다.}, "name":${고객 이름, string}, "contact":${고객 전화번호, string, optional}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isAllDay":${하루종일여부, boolean, optional}, **"contentList":${시술 혹은 일정 리스트, array[string], optional}**, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}], "holiday":[{"date":${날짜, string, YYYY-MM-DD}, "title":${휴일이름, string}]
 
 **9-1. 일정 조회**
  - 요청 위치 : "get task", 데이터 : {"start":${조회 시작 일자, string, YYYYMMDD}, "end":${조회 종료 일자, string, YYYYMMDD}}
- - 응답 형식 : "data":[{"date": ${일정 날짜, string, YYYYMMDD}, "task":[{"id": ${예약키, string}, "name":${일정이름, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isDone":${완료 여부, boolean}, "contents":${일정 내용, string, optional}, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}]}]
+ - 응답 형식 : "data":[{"date": ${일정 날짜, string, YYYYMMDD}, "task":[{"id": ${예약키, string}, "name":${일정이름, string}, "start":${시작일시, string, YYYYMMDDHHmm}, "end":${종료일시, string, YYYYMMDDHHmm}, "isDone":${완료 여부, boolean}, **"contentList":${일정 리스트, array[string], optional}**, "manager":${담당 매니저 id, string}, "etc":${부가정보, string, optional}, "status": ${상태, string, 값: RESERVED, CANCELED, DELETED, NOSHOW, **CUSTOMERCANCELED**}}]}]
 
 **10. 알림 조회(로그인 후 처음 요청)(클라이언트 구현 완료)**
 
@@ -157,7 +156,11 @@ alrimTalkInfo = {useYn: 'N',
 **12. 고객 조회**
 
  - 요청 위치 : "get customer", 데이터 : {"name":${고객 이름, string}, "contact":${고객 모바일, string}}
- - 응답 형식 : "data":{"id": ${아이디, string}, "contact":${고객 모바일, string}, "name":${고객이름, string, optional}, "totalNoShow":${총 노쇼 횟수, number, optional}, "myNoShow":${내 매장 노쇼 횟수, number, optional}, "isAllDay":${마지막예약이 하루종일인지, boolean, optional}, "manager":${고객원장의 담당자 id, string, optional}, "contents":${마지막 입력 시술내용, string}, "etc":${부가정보, string}}
+ - 응답 형식 : "data":{"id": ${아이디, string}, "contact":${고객 모바일, string}, "name":${고객이름, string, optional}, "totalNoShow":${총 노쇼 횟수, number, optional}, "myNoShow":${내 매장 노쇼 횟수, number, optional}, "isAllDay":${마지막예약이 하루종일인지, boolean, optional}, "manager":${고객원장의 담당자 id, string, optional}, 
+**"contentList":${마지막 시술 리스트, array[string], optional}**, "etc":${부가정보, string}}
+**"pointMembership":${누적 멤버십 포인트, number}**,
+**"cardSales":${누적 카드 매출, number}**,
+**"cashSales":${누적 현금 매출, number}**,
  - 조회된 내용이 없어도 빈 객체로 줘야함
  - 고객 이름 없는 경우 빈칸("")으로 나감
  - 고객 이름이 있는 경우 고객이름&고객연락처 and조건으로 조회 / 없는 경우 고객 모바일로만 조회
@@ -178,7 +181,7 @@ alrimTalkInfo = {useYn: 'N',
 
 **(서버구현완료)18. 예약 간략정보 조회(노쇼 추가용)(클라이언트 완료)**
  - 요청 위치 : "get summary", 데이터 : {"start" : ${조회 시작일시, string, YYYYMMDD, optional}, "end" : ${조회 종료일시, string, YYYYMMDD, optional}, "target":${고객 전화번호 혹은 고객이름, string, optional}}
- - 응답 형식 : "data" : [{"id":${예약key, string}, "name":${고객이름, string, optional}, "contact":${고객전화번호, string}, "start":${예약 시작일시, string, YYYYMMDDHHmm}, "contents":${예약내용, string, optional}, "status":${현재 예약상태, string, 도메인은 9번 참조}}]
+ - 응답 형식 : "data" : [{"id":${예약key, string}, "name":${고객이름, string, optional}, "contact":${고객전화번호, string}, "start":${예약 시작일시, string, YYYYMMDDHHmm}, **"contentList":${일정 혹은 시술 리스트, array[string], optional}**, "status":${현재 예약상태, string, 도메인은 9번 참조}}]
  - 삭제된 예약은 주지 않아야함
  - 요청 데이터가 모두 없으면 전체 예약정보 조회
 
@@ -213,7 +216,11 @@ alrimTalkInfo = {useYn: 'N',
 
 25. 고객 목록 조회
  - 요청 위치 : "get customer list", 데이터 : {"type":${검색타입, string}, "target":${검색어, string, optional}, "sort":${고객 정렬 방법, string, optional}}
- - 응답 형식 : "data":[{"id": ${아이디, string}, "name": ${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "reservCount":${총 예약 횟수, **number**}, "totalNoShow":${총 노쇼횟수, number}, "myNoShow":${내 매장 노쇼횟수, number}, "etc":${고객메모, string, optional}, "managerId":${매니저 아이디, string, optional} "history":[{"date":${예약일시, YYYYMMDDHHmm, string}, "managerId":${담당자 id, string, optional}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, "contents":${예약내용, string, optional}, "status":${예약상태, string}}]}]
+ - 응답 형식 : "data":[{"id": ${아이디, string}, "name": ${고객 이름, string, optional}, "contact":${고객 연락처, string, optional}, "reservCount":${총 예약 횟수, **number**}, "totalNoShow":${총 노쇼횟수, number}, "myNoShow":${내 매장 노쇼횟수, number}, "etc":${고객메모, string, optional}, "managerId":${매니저 아이디, string, optional},
+**"pointMembership":${누적 멤버십 포인트, number}**,
+**"cardSales":${누적 카드 매출, number}**,
+**"cashSales":${누적 현금 매출, number}**,
+ "history":[{"date":${예약일시, YYYYMMDDHHmm, string}, "managerId":${담당자 id, string, optional}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, **"contentList":${일정 혹은 시술 리스트, array[string], optional}**, "status":${예약상태, string}}]}]
  - 요청의 정렬타입(sort)는 "sort-name", "sort-date", "sort-manager" 중 1가지; 각각은 이름(오름차순), 마지막 방문일(내림차순), 매니저 이름(오름차순)을 나타냄. 값이 비어있을 경우 기본으로 sort-name; sort-name은 값이 없는경우 가장 마지막에. 값이 같을 경우 마지막 방문일 내림차순, 방문일도 같을 경우 매니저 이름 오름차순. sort-date는 값이 없는 경우 가장 마지막에. 값이 같을 경우 이름 오름차순, 이름도 같을 경우 매니저 이름 오름차순. sort-manager는 값이 없는 경우 가장 마지막에, 값이 같을 경우 이름 오름차순, 이름도 같을 경우 마지막 방문일 내림차순.
  - 고객별 히스토리도 방문일시 내림차순으로 정렬
  - history 없으면 빈 array 줘야함
