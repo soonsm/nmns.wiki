@@ -292,12 +292,16 @@ alrimTalkInfo = {useYn: 'N',
 
 36. 예약건에 대한 매출 조회(카드매출/현금매출)
 - 요청 위치 : 'get reserv sales', 데이터 : {'scheduleId' : ${예약 아이디, string}}
-- 응답 형식 : 'data': [ 'id' : ${매출 id, string},  
+- 요청 데이터의 예약 아이디로 조회되는 매출 내역이 있는 경우와 없는 경우 응답 데이터가 달라진다.
+- 매출 내역이 존재 하는 경우 응답 : 'data': [ 'id' : ${매출 id, string},  
 'type' : ${매출 종류, string, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용)},
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
 'scheduleId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
 'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
+
+- 매출 내역이 존재하지 않는 경우 응답: 'data':  [{'item': ${예약 상세 화면에 있는 시술 이름, string}, 'customerId':${고객 아이디, string}, 'managerId':${담당자 아이디, string}, 'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number} }]
+- priceCard, priceCash, priceMembership의 경우는 item이 메뉴에 등록되어 있는 경우에 제공된다.
 
 37. 멤버십 증감 내역 조회(멤버십 적립, 멤버십 수정(증감), 멤버십 사용)
 - 요청 위치 : 'get membership history', 데이터 : {'customerId': ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
@@ -334,8 +338,3 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}} 
 
-
-43. 매출 입력 데이터 조회 (매출 입력 화면에 보이는 데이터 가져오기)
-- 요청 위치 : 'get sales template', 데이터: {'scheduleId' : ${예약 아이디, string}}
-- 응답 형식 : [{'item': ${예약 상세 화면에 있는 시술 이름, string}, 'customerId':${고객 아이디, string}, 'managerId':${담당자 아이디, string}, 'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number} }]
-- priceCard, priceCash, priceMembership의 경우는 item이 메뉴에 등록되어 있는 경우에 제공된다.
