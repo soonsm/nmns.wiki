@@ -259,8 +259,8 @@ alrimTalkInfo = {useYn: 'N',
 
 30. 공지사항 조회
  - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number, optional, default: 1}}
- - 응답 형식 : "data": [{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}, **"type":${내용 타입, string, ANNOUNCEMENT - 공지사항, SCHEDULE_ADDED - 예약 추가, SCHEDULE_CANCELED - 예약 취소}**}]
- - 공지사항 응답은 등록일자 내림차순으로 줘야함
+ - 응답 형식 : "data": {"announcement":[{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}}], "schedule":[{"id":${알림 id, string}, "title":${알림 제목, string}, "contents":${알림 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}, **"type":${내용 타입, string, SCHEDULE_ADDED - 예약 추가, SCHEDULE_CANCELED - 예약 취소}**}]
+ - 응답은 모두 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 **5개** (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
 ** - 등록일자에 시간 추가됨. 내용 타입 추가됨. 도메인 참조. 한 페이지당 5개로 제한해서 줘야함.**
 
@@ -306,10 +306,11 @@ alrimTalkInfo = {useYn: 'N',
  'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, 
 'scheduleId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string},
 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string}, 
-'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string} ]
+'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string}, **'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number}** }]
 
 - 매출 내역이 존재하지 않는 경우 응답: 'data':  [{'item': ${예약 상세 화면에 있는 시술 이름, string}, 'customerId':${고객 아이디, string}, 'managerId':${담당자 아이디, string}, 'priceCard' : ${카드 가격, number, optional}, 'priceCash' : ${현금 가격, number, optional}, 'priceMembership' : ${멤버십 가격, number, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number} }]
 - priceCard, priceCash, priceMembership의 경우는 item이 메뉴에 등록되어 있는 경우에 제공된다.
+**- priceCard 등은 매출 내역이 존재하는 경우에도 제공되어야한다.**
 
 37. 멤버십 증감 내역 조회(멤버십 적립, 멤버십 수정(증감), 멤버십 사용)
 - 요청 위치 : 'get membership history', 데이터 : {'customerId': ${고객아이디, 멤버십을 소유한 고객, string},'start':${조회 시작일(YYYYMMDD), string, optional}, 'end':${조회 종료일(YYYYMMDD), string, optional}}
