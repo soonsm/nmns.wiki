@@ -329,6 +329,7 @@ alrimTalkInfo = {useYn: 'N',
 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 
 'item':${매출내용, string}, 'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
+'itemId':${매출 아이디(schedueId로 조회되는 예약의 contents array의 object의 id 값), string }
 'price': ${결제 금액, number}}]
 - 요청 데이터에 id가 없으면 매출 내역을 추가한다.
 - 요청 데이터에 id가 있으면 기존 매출 내역을 업데이트 한다.
