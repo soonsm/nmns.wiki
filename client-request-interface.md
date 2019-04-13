@@ -220,7 +220,7 @@ alrimTalkInfo = {useYn: 'N',
 "pointMembership":${누적 멤버십 포인트, number},
 "cardSales":${누적 카드 매출, number},
 "cashSales":${누적 현금 매출, number},
- "history":[{**"start":${예약시작일시, YYYYMMDDHHmm, string}, "end":${예약종료일시, YYYYMMDDHHmm, string}, **"managerId":${담당자 id, string, optional}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, **contents: ${시술 혹은 일정 리스트, json string, ex: "[{'id': 0, 'value':'네일케어'},{'id': 1, 'value':'페디케어'}]", optional}**, "status":${예약상태, string}, **"price":${해당 예약에서의 매출액, number, optional}**}]}]
+ "history":[{\"start":${예약시작일시, YYYYMMDDHHmm, string}, "end":${예약종료일시, YYYYMMDDHHmm, string}, "managerId":${담당자 id, string, optional}, "managerName":${담당자 이름, string, optional}, "managerColor":${담당자 색깔 '#RRGGBB'형식, string, optional}, contents: ${시술 혹은 일정 리스트, json string, ex: "[{'id': 0, 'value':'네일케어'},{'id': 1, 'value':'페디케어'}]", optional}, "status":${예약상태, string}, **"price":${해당 예약에서의 매출액, number, optional}**}]}]
  - 요청의 정렬타입(sort)는 "sort-name", "sort-date", "sort-manager" 중 1가지; 각각은 이름(오름차순), 마지막 방문일(내림차순), 매니저 이름(오름차순)을 나타냄. 값이 비어있을 경우 기본으로 sort-name; sort-name은 값이 없는경우 가장 마지막에. 값이 같을 경우 마지막 방문일 내림차순, 방문일도 같을 경우 매니저 이름 오름차순. sort-date는 값이 없는 경우 가장 마지막에. 값이 같을 경우 이름 오름차순, 이름도 같을 경우 매니저 이름 오름차순. sort-manager는 값이 없는 경우 가장 마지막에, 값이 같을 경우 이름 오름차순, 이름도 같을 경우 마지막 방문일 내림차순.
  - 고객별 히스토리도 방문일시 내림차순으로 정렬
  - history 없으면 빈 array 줘야함
@@ -318,7 +318,7 @@ alrimTalkInfo = {useYn: 'N',
 'scheduleId' : ${멤버십 사용인 경우 연관된 예약 아이디, string, optional},
 'item' : ${멤버십 증감 내용, string}, 'payment' : ${멤버십 적립 결제수단(CASH, CARD), string, optional}, 
 'price' : ${ 멤버십 적립 시 계산한 금액, number, optional}, 'membershipChange' : ${멤버십 증감 값, number}
-'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}, **'balanceMembership' : ${남은 멤버십 잔액, number}**]
+'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number}]
 
 38. 매출 내역 저장(추가 및 수정)
 - 요청 위치 : 'save sales', 데이터 : [{'id':${매출 아이디, optional}, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
@@ -337,13 +337,13 @@ alrimTalkInfo = {useYn: 'N',
 40. 멤버십 적립/멤버십 임의 수정(증/감)
 - 멤버십 적립: 돈을 내고 멤버십을 적립하는 경우
 - 멤버십 임의 수정: 매장에서 고객에게 멤버십을 환불해주거나, 멤버십 적립 시 오기입으로 인해 수정이 필요 할 때 사용
-- 요청 위치 : 'add membership', 데이터: {**'id':${아이디, string},** 'type':${종류, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), string}, 
-'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string, **optional**}, 
-'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${**삭제 및 membershipChange로 통합**},
+- 요청 위치 : 'add membership', 데이터: {'id':${아이디, string}, 'type':${종류, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), string}, 
+'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string}, 
+'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${결제 금액, number},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}}
-- 응답 형식: 'data':{'id':${**요청시 받은** 아이디}, 'date':${날짜(YYYYMMDD), string}, 'time':${시간(hhmmss), string},
+- 응답 형식: 'data':{'id':${요청시 받은 아이디}, 'date':${날짜(YYYYMMDD), string}, 'time':${시간(hhmmss), string},
 'type':${종류, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), string},
-'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string, **optional**}, 
-'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${**삭제 및 membershipChange로 통합**},
-'membershipChange': ${멤버십 변동 값(항상 양수), number}, **'balanceMembership':${남은 멤버십 잔액, number}**} 
+'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string}, 
+'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${결제 금액, number},
+'membershipChange': ${멤버십 변동 값(항상 양수), number}, 'balanceMembership':${남은 멤버십 잔액, number}} 
 
