@@ -318,7 +318,7 @@ alrimTalkInfo = {useYn: 'N',
 'scheduleId' : ${멤버십 사용인 경우 연관된 예약 아이디, string, optional},
 'item' : ${멤버십 증감 내용, string}, 'payment' : ${멤버십 적립 결제수단(CASH, CARD), string, optional}, 
 'price' : ${ 멤버십 적립 시 계산한 금액, number, optional}, 'membershipChange' : ${멤버십 증감 값, number}
-'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}]
+'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}, **'balanceMembership' : ${남은 멤버십 잔액, number}**]
 
 38. 매출 내역 저장(추가 및 수정)
 - 요청 위치 : 'save sales', 데이터 : [{'id':${매출 아이디, optional}, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
