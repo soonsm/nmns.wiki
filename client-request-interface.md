@@ -341,7 +341,7 @@ alrimTalkInfo = {useYn: 'N',
 'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string}, 
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}}
-- 응답 형식: 'data':{'id':${**요청시 받은 **아이디}, 'date':${날짜(YYYYMMDD), string}, 'time':${시간(hhmmss), string},
+- 응답 형식: 'data':{'id':${**요청시 받은** 아이디}, 'date':${날짜(YYYYMMDD), string}, 'time':${시간(hhmmss), string},
 'type':${종류, MEMBERSHIP_ADD(적립), MEMBERSHIP_INCREMENT(증가), MEMBERSHIP_DECREMENT(감소), string},
 'customerId':${멤버십 보유 고객 아이디, string}, 'item':${멤버십 증감 내용, string}, 
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${멤버십 적립의 경우 결제 금액, number, optional},
