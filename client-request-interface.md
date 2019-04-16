@@ -347,3 +347,7 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${결제 금액, number},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}, 'balanceMembership':${남은 멤버십 잔액, number}} 
 
+41. SNS연결(네이버, 카카오)
+- 별도의 요청 없음
+- 서버 푸시 위치 : 'link sns', 데이터 : {'naver': ${네이버 email, string, optional}, 'kakao':${카카오 email, string, optional}}
+- 네이버, 카카오 서버에서 최초 연결 콜백이 오면 콜백으로 받은 내용 중 email만 넘겨줌
