@@ -349,5 +349,6 @@ alrimTalkInfo = {useYn: 'N',
 
 41. SNS연결(네이버, 카카오)
 - 요청 위치 : 'link sns', 데이터 : {'email': ${email, string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
-- 회원가입이 되어있는 사용자에 대한 응답: 메인 페이지로 redirect
+- 회원가입이 되어있는 사용자에 대한 응답: 서버에서 로그인 처리 후 메인 페이지로 redirect
 - 회원가입이 되있지 않은 사용자에 대한 응답:  /signup 로 redirect
+- 회원가입 페이지로 redirect 됐을 때는 비밀번호 입력 항목은 없어야 하며, 서버에서 전달한 id(naver, kakao에서 전달한)을 회원가입 post 요청 시 전달해야 한다.
