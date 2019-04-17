@@ -348,6 +348,6 @@ alrimTalkInfo = {useYn: 'N',
 'membershipChange': ${멤버십 변동 값(항상 양수), number}, 'balanceMembership':${남은 멤버십 잔액, number}} 
 
 41. SNS연결(네이버, 카카오)
-- 별도의 요청 없음
-- 서버 푸시 위치 : 'link sns', 데이터 : {'naver': ${네이버 email, string, optional}, 'kakao':${카카오 email, string, optional}}
-- 네이버, 카카오 서버에서 최초 연결 콜백이 오면 콜백으로 받은 내용 중 email만 넘겨줌
+- 요청 위치 : 'link sns', 데이터 : {'email': ${email, string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
+- 회원가입이 되어있는 사용자에 대한 응답: 메인 페이지로 redirect
+- 회원가입이 되있지 않은 사용자에 대한 응답:  /signup 로 redirect
