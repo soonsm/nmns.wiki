@@ -347,7 +347,7 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${결제 금액, number},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}, 'balanceMembership':${남은 멤버십 잔액, number}} 
 
-41. SNS연결(네이버, 카카오)
+41. SNS 로그인(네이버, 카카오)
 - 요청 위치 : 'link sns', 데이터 : {'email': ${email, string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
 - 회원가입이 되어있는 사용자에 대한 응답: 서버에서 로그인 처리 후 메인 페이지로 redirect
 - 회원가입이 되있지 않은 사용자에 대한 응답:  /signup 로 redirect
