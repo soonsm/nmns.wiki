@@ -352,9 +352,8 @@ alrimTalkInfo = {useYn: 'N',
 'payment': ${멤버십 적립의 경우 결제수단, CASH, CARD, string, optional}, 'price': ${결제 금액, number},
 'membershipChange': ${멤버십 변동 값(항상 양수), number}, 'balanceMembership':${남은 멤버십 잔액, number}} 
 
-41. SNS 로그인(네이버, 카카오)
-- 요청 위치 : 'link sns', 데이터 : {'email': ${email, string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
+41. SNS 연동(네이버, 카카오)
+- 이미 계정이 있는 사용자가 네이버/카카오 계정과 연동하여 로그인 시 네이버/카카오 로그인을 사용하기 위함
+- 요청 위치 : 'link sns', 데이터 : {'email': ${email(washow 계정), string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
 - 응답 형식 : 'data':{'id':${naver, kakao에서 할당한 사용자 식별 고유 값, string}, 'type':${sns 종류(NAVER, KAKAO), string}}
-- 한 사용자에 대해 요청 혹은 응답이 별도로 발생(요청 : 응답 =/= 1 : 1)
-- 로그인되어있지 않은 사용자에 대해서는 요청이 진행되지 않음(post요청으로 전송됨)
-- 로그인 되어있는 사용자에 대해 위쪽 post 요청을 받은 경우의 응답 : websocket으로 데이터만 전송
+- 한 사용자에 대해 요청 혹은 응답이 별도로 발생(요청 : 응답 =/= 1 : 1) ??
