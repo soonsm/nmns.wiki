@@ -1,3 +1,4 @@
+# HTTP
 ## GET
  1. /
   메인 페이지(캘린더)로 이동
@@ -10,7 +11,7 @@
   렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
 
 ## POST
- - /signup
+ 1. /signup
   회원가입 : 
  json object로 
 {"email":${회원 가입하는 이메일, string}, **"sns_link": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호 SNS 연동이 아닌 경우에는 필수 값, string, optional}, "sns_link_id" : ${SNS에서 부여한 사용자 id, string, optional},** "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
@@ -18,9 +19,9 @@
  - 응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
  ㄴ 정상일때도 데이터 정상으로 해서 줘야함
 
- - /signin
+ 2. /signin
   로그인 : 인증, 자동로그인 시 처리, 이후 메인 페이지로 이동
- - /resetPassword
+ 3. /resetPassword
   패스워드 초기화 : 인풋 이메일에 대해 패스워드 초기화 메일 발송, 결과 json으로(성공/실패)
   데이터: {email: ${email}}
   응답: 성공이면 200, 실패면 404
@@ -29,7 +30,7 @@
   데이터 : 없음
   응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달 (정상이면 "200")
 
- - /sns_siginin
+ 4. /sns_siginin
   * 네이버/카카오 아이디로 로그인/회원가입 : 네이버/카카오로부터 제공받은 정보를 전달함, 이미 로그인 된 상태에서는 보내지 않는다. 그런 경우는 41번 참조
   * 데이터: {email: ${email, string}, sns_link_id: ${SNS에서 부여한 id, string}, sns_type: ${SNS 종류(KAKAO, NAVER), string}}
   * 이미 로그인 되어있는 상태에서 연동하는 경우 응답: /로 redirect
@@ -37,11 +38,8 @@
   * 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
   * 회원가입 페이지로 redirect 할 때 서버가 client에 전달하는 데이터 {sns_type: ${sns 종류(NAVER, KAKAO), string}, sns_link_id: ${SNS에서 부여한 id, string}}
 
-3. PUT
 
-4. DELETE
-
-----------websocket request-----------
+# Websocket request
 
 * 서버에서 socket.on("${요청위치}", function(data){console.log(data);}); 와 같이 접근
 
