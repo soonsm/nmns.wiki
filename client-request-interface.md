@@ -30,6 +30,14 @@
   데이터 : 없음
   응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달 (정상이면 "200")
 
+ - /naver
+  네이버 아이디로 로그인/회원가입 : 네이버로부터 제공받은 정보를 전달함
+  이미 로그인 되어있는 상태에서 연동하는 경우 아래 41번 link sns 푸시 전송, 그렇지 않은 경우 회원가입 페이지로 이동처리(별도 input 처리 필요)
+   - 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
+   - 회원가입 페이지로 redirect시킬 때는 (naver, kakao)서버에서 전달한 id를 회원가입 페이지 렌더링 시 전달해야 한다.
+
+
+
 3. PUT
 
 4. DELETE
@@ -349,6 +357,7 @@ alrimTalkInfo = {useYn: 'N',
 
 41. SNS 로그인(네이버, 카카오)
 - 요청 위치 : 'link sns', 데이터 : {'email': ${email, string}, 'id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'type':${sns 종류(NAVER, KAKAO), string }}
-- 회원가입이 되어있는 사용자에 대한 응답: 서버에서 로그인 처리 후 메인 페이지로 redirect
-- 회원가입이 되있지 않은 사용자에 대한 응답:  /signup 로 redirect
-- 회원가입 페이지로 redirect 됐을 때는 비밀번호 입력 항목은 없어야 하며, 서버에서 전달한 id(naver, kakao에서 전달한)을 회원가입 post 요청 시 전달해야 한다.
+- 응답 형식 : 'data':{'id':${naver, kakao에서 할당한 사용자 식별 고유 값, string}, 'type':${sns 종류(NAVER, KAKAO), string}}
+- 한 사용자에 대해 요청 혹은 응답이 별도로 발생(요청 : 응답 =/= 1 : 1)
+- 로그인되어있지 않은 사용자에 대해서는 요청이 진행되지 않음(post요청으로 전송됨)
+- 로그인 되어있는 사용자에 대해 위쪽 post 요청을 받은 경우의 응답 : websocket으로 데이터만 전송
