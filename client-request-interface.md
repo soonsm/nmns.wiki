@@ -13,7 +13,7 @@
 ## POST
 **1. /signup**
 - 회원가입 요청
-- 데이터(json object) : {"email":${회원 가입하는 이메일, string}, **"sns_type": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호(SNS 연동이 아닌 경우에는 필수 값), string, optional}, "sns_link_id" : ${SNS에서 부여한 사용자 id(SNS 연동인 경우 필수 값), string, optional},** "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
+- 데이터(json object) : {"email":${회원 가입하는 이메일, string}, **"snsType": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호(SNS 연동이 아닌 경우에는 필수 값), string, optional}, "snsLinkId" : ${SNS에서 부여한 사용자 id(SNS 연동인 경우 필수 값), string, optional},** "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
 * 응답 : HTTP status code로 응답 / {"status":${응답코드(200: 정상, 400:에러), string}, "message":${오류내용, string}}로 데이터 전달
 * 사용자가 A 이메일로 가입한 뒤 네이버/카카오의 B 이메일 계정과 연동을 해놓았다면, B 이메일로 새로 가입하는 것은 불가능
 
@@ -31,16 +31,16 @@
 
 **5. /sns_siginin**
   * 네이버/카카오 아이디로 로그인/회원가입 : 네이버/카카오로부터 제공받은 정보를 전달함, 이미 로그인 된 상태에서는 보내지 않는다. 그런 경우는 41번 참조
-  * 데이터: {sns_link_id: ${SNS에서 부여한 id, string}, sns_type: ${SNS 종류(KAKAO, NAVER), string}, sns_email: ${SNS email, string, optional} }
+  * 데이터: {snsLinkId: ${SNS에서 부여한 id, string}, snsType: ${SNS 종류(KAKAO, NAVER), string}, snsEmail: ${SNS email, string, optional} }
   * 이미 로그인 되어있는 상태에서 연동하는 경우 응답: /로 redirect
   * 회원가입이 되있는 경우 응답: 로그인 처리 후 /로 redirect
   * 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
-  * 회원가입 페이지로 redirect 할 때 서버가 client에 전달하는 데이터 {sns_type: ${sns 종류(NAVER, KAKAO), string}, sns_link_id: ${SNS에서 부여한 id, string}, sns_email: ${SNS email(회원가입 화면의 email input에 채워질 데이터), string, optional}}
+  * 회원가입 페이지로 redirect 할 때 서버가 client에 전달하는 데이터 {snsType: ${sns 종류(NAVER, KAKAO), string}, snsLinkId: ${SNS에서 부여한 id, string}, snsEmail: ${SNS email(회원가입 화면의 email input에 채워질 데이터), string, optional}}
 
 **6. /naver_link**
 * 네이버 계정 연동 요청: 내 계정과 네이버 계정을 연동하여 네이버를 통한 로그인이 가능하도록 함
 * 로그인이 되어 있는 상태에서만 요청 가능함.
-* 데이터: {naver_email: ${Naver email, string} sns_link_id: ${SNS에서 부여한 id, string}}
+* 데이터: {naverEmail: ${Naver email, string} snsLinkId: ${SNS에서 부여한 id, string}}
 * 정상 응답: 응답은 Websocket으로 41번 API 형식으로 돌려준다. 
 * 로그인이 되어 있지 않은 경우 응답: HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
 
@@ -359,6 +359,6 @@ alrimTalkInfo = {useYn: 'N',
 
 41. SNS 연동(네이버, 카카오)
 - 이미 계정이 있는 사용자가 네이버/카카오 계정과 연동하여 로그인 시 네이버/카카오 로그인을 사용하기 위함
-- 요청 위치 : 'link sns', 데이터 : {'email': ${email(washow 계정), string}, 'sns_link_id': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'sns_type':${sns 종류(NAVER, KAKAO), string }, 'sns_email':${SNS의 email, string, optional}}
-- 응답 형식 : 'data':{'sns_link_id':${naver, kakao에서 할당한 사용자 식별 고유 값, string}, 'sns_type':${sns 종류(NAVER, KAKAO), string}}
+- 요청 위치 : 'link sns', 데이터 : {'email': ${email(washow 계정), string}, 'snsLinkId': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'snsType':${sns 종류(NAVER, KAKAO), string }, 'snsEmail':${SNS의 email, string, optional}}
+- 응답 형식 : 'data':{'snsLinkId':${naver, kakao에서 할당한 사용자 식별 고유 값, string}, 'snsType':${sns 종류(NAVER, KAKAO), string}}
 - 네이버 연동의 경우 HTTP로 요청(HTTP Post 6번 API)하고 응답만 Websocket을 통해 이 API 응답 형식으로 받는다.
