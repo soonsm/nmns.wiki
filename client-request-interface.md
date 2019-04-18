@@ -1,12 +1,12 @@
 * ------------- HTTP request --------------
-1. GET
- - /
+GET
+ 1. /
   메인 페이지(캘린더)로 이동
- - /index
+ 2. /index
   처음 페이지(로그인/회원가입/소개)로 이동
- - /error
+ 3. /error
   공통 에러페이지로 이동(렌더링 시 status code 넣어줘야 함)
- - /signup
+ 4. /signup
   회원가입 페이지로 이동함. 
   렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
 
