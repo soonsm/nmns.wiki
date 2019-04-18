@@ -33,12 +33,10 @@
  - /sns_siginin
   * 네이버/카카오 아이디로 로그인/회원가입 : 네이버/카카오로부터 제공받은 정보를 전달함, 이미 로그인 된 상태에서는 보내지 않는다. 그런 경우는 41번 참조
   * 데이터: {email: ${email, string}, sns_link_id: ${SNS에서 부여한 id, string}, sns_type: ${SNS 종류(KAKAO, NAVER), string}}
-  * 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
-  * 회원가입 페이지로 redirect시킬 때는 (naver, kakao)서버에서 전달한 id를 회원가입 페이지 렌더링 시 전달해야 한다.
   * 이미 로그인 되어있는 상태에서 연동하는 경우 응답: /로 redirect
+  * 회원가입이 되있는 경우 응답: 로그인 처리 후 /로 redirect
   * 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
-  * 회원가입 페이지로 redirect시킬 때는 (naver, kakao)서버에서 전달한 id를 회원가입 페이지 렌더링 시 전달해야 한다.
-  * 회원가입 페이지로 redirect 할 때 전달하는 데이터 {sns_type: ${sns 종류(NAVER, KAKAO), string}, sns_link_id: ${SNS에서 부여한 id, string}}
+  * 회원가입 페이지로 redirect 할 때 서버가 client에 전달하는 데이터 {sns_type: ${sns 종류(NAVER, KAKAO), string}, sns_link_id: ${SNS에서 부여한 id, string}}
 
 3. PUT
 
