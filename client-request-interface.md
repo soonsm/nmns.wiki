@@ -17,13 +17,14 @@
 * 응답 : HTTP status code로 응답 / {"status":${응답코드(200: 정상, 400:에러), string}, "message":${오류내용, string}}로 데이터 전달
 * 사용자가 A 이메일로 가입한 뒤 네이버/카카오의 B 이메일 계정과 연동을 해놓았다면, B 이메일로 새로 가입하는 것은 불가능
 
-** 2. /signin**
-  로그인 : 인증, 자동로그인 시 처리, 이후 메인 페이지로 이동
- 3. /resetPassword
-  패스워드 초기화 : 인풋 이메일에 대해 패스워드 초기화 메일 발송, 결과 json으로(성공/실패)
-  데이터: {email: ${email}}
-  응답: 성공이면 200, 실패면 404
- - sendVerification
+**2. /signin**
+- 로그인 : 인증, 자동로그인 시 처리, 이후 메인 페이지로 이동
+**3. /resetPassword**
+- 패스워드 초기화 : 인풋 이메일에 대해 패스워드 초기화 메일 발송, 결과 json으로(성공/실패)
+- 데이터: {email: ${email}}
+- 응답: 성공이면 200, 실패면 404
+
+- sendVerification
   인증 이메일 다시 보내기
   데이터 : 없음
   응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달 (정상이면 "200")
