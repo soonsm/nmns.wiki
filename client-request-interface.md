@@ -40,7 +40,10 @@
 
 5. /naver_link
 * 네이버 계정 연동 요청: 내 계정과 네이버 계정을 연동하여 네이버를 통한 로그인이 가능하도록 함
-
+* 로그인이 되어 있는 상태에서만 요청 가능함.
+* 데이터: {email: ${email, string}, sns_link_id: ${SNS에서 부여한 id, string}}
+* 정상 응답: 응답은 Websocket으로 41번 API 형식으로 돌려준다. 
+* 로그인이 되어 있지 않은 경우 응답: HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
 
 # Websocket request
 
