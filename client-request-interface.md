@@ -1,5 +1,5 @@
-* ------------- HTTP request --------------
-# GET
+# * ------------- HTTP request --------------
+## GET
  1. /
   메인 페이지(캘린더)로 이동
  2. /index
@@ -10,7 +10,7 @@
   회원가입 페이지로 이동함. 
   렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
 
-2. POST
+## POST
  - /signup
   회원가입 : 
  json object로 
