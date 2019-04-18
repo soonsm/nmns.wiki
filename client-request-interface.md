@@ -11,13 +11,11 @@
   렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
 
 ## POST
- 1. /signup
-  회원가입 : 
- json object로 
-{"email":${회원 가입하는 이메일, string}, **"sns_link": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호 SNS 연동이 아닌 경우에는 필수 값, string, optional}, "sns_link_id" : ${SNS에서 부여한 사용자 id, string, optional},** "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
-로 전달함
- - 응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
- ㄴ 정상일때도 데이터 정상으로 해서 줘야함
+1. /signup
+* 회원가입 요청
+* 데이터(json object) : {"email":${회원 가입하는 이메일, string}, **"sns_link": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호 SNS 연동이 아닌 경우에는 필수 값, string, optional}, "sns_link_id" : ${SNS에서 부여한 사용자 id, string, optional},** "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
+* 응답 : HTTP status code로 응답 / {"status":${오류코드, string}, "message":${오류내용, string}}로 데이터 전달
+* 정상일때도 데이터 정상으로 해서 줘야함
 
  2. /signin
   로그인 : 인증, 자동로그인 시 처리, 이후 메인 페이지로 이동
