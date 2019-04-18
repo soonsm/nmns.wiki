@@ -38,6 +38,9 @@
   * 회원가입이 되어있지 않은 사용자에 대한 응답: /signup 으로 redirect
   * 회원가입 페이지로 redirect 할 때 서버가 client에 전달하는 데이터 {sns_type: ${sns 종류(NAVER, KAKAO), string}, sns_link_id: ${SNS에서 부여한 id, string}, email: ${email(네이버의 경우 전달), string, optional}}
 
+5. /naver_link
+* 네이버 계정 연동 요청: 내 계정과 네이버 계정을 연동하여 네이버를 통한 로그인이 가능하도록 함
+
 
 # Websocket request
 
