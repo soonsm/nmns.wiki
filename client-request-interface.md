@@ -9,7 +9,9 @@
 4. /signup
   회원가입 페이지로 이동함. 
   렌더링 시 kakaotalk 넣어주면 회원가입 object에 넣어줌 / authRequired=true 넣어주면 곧바로 3번째 가입완료 페이지로 이동함
-
+5. /naver
+  네이버 연동용 콜백 페이지. 네이버 API에 등록 필요.
+  naver.marko 로 렌더링한다.
 ## POST
 **1. /signup**
 - 회원가입 요청
