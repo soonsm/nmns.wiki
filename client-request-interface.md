@@ -360,6 +360,6 @@ alrimTalkInfo = {useYn: 'N',
 
 41. SNS 연동(네이버, 카카오)
 - 이미 계정이 있는 사용자가 네이버/카카오 계정과 연동하여 로그인 시 네이버/카카오 로그인을 사용하기 위함
-- 요청 위치 : 'link sns', 데이터 : {'email': ${email(washow 계정), string}, 'snsLinkId': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'snsType':${sns 종류(NAVER, KAKAO), string }, 'snsEmail':${SNS의 email, string, optional}}
+- 요청 위치 : 'link sns', 데이터 : {'snsLinkId': ${naver, kakao에서 할당한 사용자 식별 고유 값, string} 'snsType':${sns 종류(NAVER, KAKAO), string }, 'snsEmail':${SNS의 email, string, optional}}
 - 응답 형식 : 'data':{'snsLinkId':${naver, kakao에서 할당한 사용자 식별 고유 값, string}, 'snsType':${sns 종류(NAVER, KAKAO), string}}
 - 네이버 연동의 경우 HTTP로 요청(HTTP Post 6번 API)하고 응답만 Websocket을 통해 이 API 응답 형식으로 받는다.
