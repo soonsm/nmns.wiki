@@ -69,10 +69,6 @@
  - ㄴ데이터에 contact는 반드시 존재
  - 응답 형식 : "data":{"summary":{"contact":${고객 모바일, string}, "noShowCount": ${노쇼 카운트, int}, "lastNoShowDate":${날짜, string, YYYY-MM-DD, optional}}, "detail:[{"id":${노쇼ID, string}, "date":${날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}}]
  - 노쇼 카운트가 없으면 0으로 보내줘야함
-- **새 응답 형식** : "data":{"summary":{"contact":${고객 모바일, string}, "noShowCount": ${노쇼 카운트, int}, "lastNoShowDate":${날짜, string, YYYY-MM-DD, optional}}, "detail:[**{"id":${의미 없는 값, string}**, "date":${노쇼날짜, string, YYYYMMDD}, "noShowCase":${매장 코멘트, string, optional, "늦음" "노쇼" 등 라벨}, **"noShowKey":${노쇼 해쉬값, string}, "timestamp":${노쇼등록 입력 timestamp, string}**}]
-- **noShowKey와 timestamp는 삭제 요청 시 필요한 값이다.**
-
-
 
 **2.(서버구현완료) NoShow 등록**
 
