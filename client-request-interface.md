@@ -271,6 +271,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data": {"announcement":[{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}}], "schedule":[{"id":${알림 id, string}, "title":${알림 제목, string}, "contents":${알림 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}, **"type":${내용 타입, string, SCHEDULE_ADDED - 예약 추가, SCHEDULE_CANCELED - 예약 취소}**}]
  - 응답은 모두 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 **5개** (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
+ **- combined : true로 합쳐지게 요청오면 응답에 announcement로 합쳐서 줘야함.**
 ** - 등록일자에 시간 추가됨. 내용 타입 추가됨. 도메인 참조. 한 페이지당 5개로 제한해서 줘야함.**
 
 31. 메뉴 리스트 조회
