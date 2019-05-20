@@ -267,7 +267,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":{"id":${요청에서 넘겨준 id, string}}
 
 30. 공지사항 조회
- - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number, optional, default: 1}}
+ - 요청 위치 : "get announcement", 데이터 : {"page":${공지사항 조회용 페이지, number, optional, default: 1}, **"combined":${공지사항/예약알림 합쳐줄지 여부, boolean, optional, default:false}**}
  - 응답 형식 : "data": {"announcement":[{"id":${공지사항 id, string}, "title":${공지사항 제목, string}, "contents":${공지사항 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}}], "schedule":[{"id":${알림 id, string}, "title":${알림 제목, string}, "contents":${알림 내용(HTML), string}, "registeredDate":${등록일자, string, YYYYMMDD**HHmm**}, "isRead":${읽은 적이 있는지 여부, boolean}, **"type":${내용 타입, string, SCHEDULE_ADDED - 예약 추가, SCHEDULE_CANCELED - 예약 취소}**}]
  - 응답은 모두 등록일자 내림차순으로 줘야함
  - 한 페이지당 최대 **5개** (5개보다 적은 숫자로 오면 페이지 끝으로 인식)
