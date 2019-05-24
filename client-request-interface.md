@@ -331,7 +331,7 @@ alrimTalkInfo = {useYn: 'N',
 'managerId': ${멤버십 사용인 경우 연관된 담당자 아이디, string, optional}, 'balanceMembership' : ${남은 멤버십 잔액, number}]
 
 38. 매출 내역 저장(추가 및 수정)
-- 요청 위치 : 'save sales', 데이터 : [***{'id':${매출 아이디, optional, YYYYMMDDHHmmssSSS 형태여야 함}***, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
+- 요청 위치 : 'save sales', 데이터 : [***{'id':${매출 아이디, optional, 매출 내역을 저장하는 timestamp로써 YYYYMMDDHHmmssSSS 형태여야 함}***, 'type':${매출 종류, CARD(카드), CASH(현금), MEMBERSHIP(멤버십 사용), string}, 
 'customerId':${매출을 일으킨 고객 아이디, string}, 'item':${매출내용, string}, 
 'scheduleId':${예약아이디, string}, 'managerId':${예약 담당자 아이디, string}, 
 'price': ${결제 금액, number}}]
