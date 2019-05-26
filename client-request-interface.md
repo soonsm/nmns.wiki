@@ -15,7 +15,7 @@
 ## POST
 **1. /signup**
 - 회원가입 요청
-- 데이터(json object) : {"email":${회원 가입하는 이메일, string}, **"snsType": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호(SNS 연동이 아닌 경우에는 필수 값), string, optional}, "snsLinkId" : ${SNS에서 부여한 사용자 id(SNS 연동인 경우 필수 값), string, optional}**, "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}}
+- 데이터(**FORMDATA**) : {"email":${회원 가입하는 이메일, string}, **"snsType": ${SNS 연동(KAKAO, NAVER) 연동이 아닌 경우 값 없음, string, optional} "password":${비밀번호(SNS 연동이 아닌 경우에는 필수 값), string, optional}, "snsLinkId" : ${SNS에서 부여한 사용자 id(SNS 연동인 경우 필수 값), string, optional}**, "shopName":${매장이름, string, optional}, "bizBeginTime":${매장 운영 시작시간, string, HHmm}, "bizEndTime":${매장 운영 종료시간, string, HHmm}, "useYn":${알림톡 사용여부, string}, "callbackPhone":${알림톡 사용 시 예약취소 알림톡 받을 전화번호, string, optional}, "notice":${알림톡 안내 내용, string, optional}, "cancelDue":${취소가능시간, string, optional}, "kakaotalk":${카카오톡 연동, string, optional}, **"logo":${매장 이미지, binary, optional}**}
 * 응답 : HTTP status code로 응답 / {"status":${응답코드(200: 정상, 400:에러), string}, "message":${오류내용, string}}로 데이터 전달
 
 **2. /signin**
