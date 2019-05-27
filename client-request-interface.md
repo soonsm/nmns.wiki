@@ -307,6 +307,7 @@ alrimTalkInfo = {useYn: 'N',
  **'date' : ${매출날짜(YYYYMMDD), string}, 'time' : ${매출시간(hhmmss), string}, **
 **'scheduleId' : ${매출과 연관된 예약 아이디, string}, 'customerId' : ${매출을 일으킨 고객 아이디, string}, 'customerName':${고객 이름, string}, 'item' : ${매출 내용, string}, 'payment' : ${결제수단(CASH, CARD, MEMBERSHIP), string},**
 **'price' : ${금액(멤버십 사용의 경우 사용된 멤버십), number}, 'managerId': ${담당자 아이디(매출관 연관된), string}} ]}**
+- 응답의 sales 리스트는 오름차순 정렬
 
 36. 예약건에 대한 매출 조회
 - 요청 위치 : 'get reserv sales', 데이터 : {'scheduleId' : ${예약 아이디, string}}
