@@ -299,7 +299,7 @@ alrimTalkInfo = {useYn: 'N',
  - 요청 위치 : 'get sales list', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
 'customerName': ${고객이름(특정 고객에 대해서 조회 할 때), string, optional},
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
-'scheduleId' : ${매출과 연관된 예약 아이디, string},
+'scheduleId' : ${매출과 연관된 예약 아이디, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
 'priceStart' : ${조회에 포함 할 매출 최소 가격, number, optional}, 'priceEnd' : ${조회에 포함 할 매출 최대 가격, number, optional},
 'managerId' : ${담당자 아이디(특정 담당자의 매출에 대해 조회 할 때), string, optional}}
