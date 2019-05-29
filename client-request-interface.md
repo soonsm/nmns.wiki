@@ -95,31 +95,34 @@ alrimTalkInfo = {useYn: 'N',
             cancelDue: '3시간',
             notice: '예약시간을 지켜주세요.'}}
 
-**(서버 구현 완료)4. 매장정보 수정(클라이언트 완료)**
+(서버 구현 완료)4. 매장정보 수정(클라이언트 완료)
 
- - 요청 위치 : "update info", 데이터 : {shopName(옵션), bizBeginTime(옵션), bizEndTime(옵션), bizType(옵션), **logo(옵션)**} 
- - 응답 형식 : status = true, false로 결과 확인, **"data":{logo:${로고 파일 경로, string, optional}}**
+ - 요청 위치 : "update info", 데이터 : {shopName(옵션), bizBeginTime(옵션), bizEndTime(옵션), bizType(옵션)} 
+ - 응답 형식 : status = true, false로 결과 확인
 
 
 
-**(서버 구현 완료) 4-1. 매니저 추가(클라이언트 완료)**
+(서버 구현 완료) 4-1. 매니저 추가(클라이언트 완료)
  - 요청 위치 : "add manager", 데이터 : {"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${저장할 색깔, string, #RRGGBB, optional}}
  - 응답 형식 : {"id": ${매니저 키}}
 
-**(서버 구현 완료) 4-2. 매니저 수정(클라이언트 완료)**
+(서버 구현 완료) 4-2. 매니저 수정(클라이언트 완료)
  - 요청 위치 : "update manager", 데이터 : {"id": ${매니저 키}, "name":${변경후 매니저 이름, string}, "color":${변경할 색깔, string, #RRGGBB}} 
  - 응답 형식 : {"id": ${매니저 키}}
 
-**(서버 구현 완료) 4-3. 매니저 삭제(클라이언트 완료)**
+(서버 구현 완료) 4-3. 매니저 삭제(클라이언트 완료)
  - 요청 위치 : "delete manager", 데이터 : {"id": ${매니저 키}}
  - 응답 형식 : {"id": ${매니저 키}}
 
-**(서버 구현 완료) 4-4. 매니저 조회(클라이언트 완료)**
+(서버 구현 완료) 4-4. 매니저 조회(클라이언트 완료)
  - 요청 위치 : "get manager", 데이터 : 데이터 없음(모든 매니저 조회만 가능)
  - 응답 형식 : "data":[{"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
+**4-5. 로고 파일 업로드**
+ - 요청 위치 : "upload logo", 데이터 : javascript file object
+ - 응답 형식 : "data":{logo:${로고파일 경로, string}}
 
-**(서버 구현 완료)5.비밀번호 변경(클라이언트 완료)**
+(서버 구현 완료)5.비밀번호 변경(클라이언트 완료)
  - 요청 위치 : "update password", 데이터 : {**"currentPassword":${현재 패스워드, string}, "newPassword":${변경할 패스워드, string}**}
  - 응답 형식 : status = true이면 성공, false이면 실패(message에 실패 원인 나옴)
 
