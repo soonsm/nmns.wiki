@@ -97,8 +97,8 @@ alrimTalkInfo = {useYn: 'N',
 
 **(서버 구현 완료)4. 매장정보 수정(클라이언트 완료)**
 
- - 요청 위치 : "update info", 데이터 : {shopName(옵션), bizBeginTime(옵션), bizEndTime(옵션), bizType(옵션)} 
- - 응답 형식 : status = true, false로 결과 확인
+ - 요청 위치 : "update info", 데이터 : {shopName(옵션), bizBeginTime(옵션), bizEndTime(옵션), bizType(옵션), **logo(옵션)**} 
+ - 응답 형식 : status = true, false로 결과 확인, **"data":{logo:${로고 파일 경로, string, optional}}**
 
 
 
