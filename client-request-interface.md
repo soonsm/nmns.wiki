@@ -12,9 +12,7 @@
 5. /naver
   네이버 연동용 콜백 페이지. 네이버 API에 등록 필요.
   naver.marko 로 렌더링한다.
-
-## GET
-1. /addNotice/title=${제목}&&contents=${내용}
+6. /addNotice/title=${제목}&&contents=${내용}
 - 공지사항 입력(테스트 용도)
 
 ## POST
