@@ -2,7 +2,7 @@
 ## GET
 1. /
   메인 페이지(캘린더)로 이동
-  데이터: {user: 사용자 객체, kakaotalk: 카카오톡 아이디, tips: 팁, logoUrl: 로고 이미지 URL}
+  -데이터: {user: 사용자 객체, kakaotalk: 카카오톡 아이디, tips: 팁, logoUrl: 로고 이미지 URL}
 2. /index
   처음 페이지(로그인/회원가입/소개)로 이동
 3. /error
