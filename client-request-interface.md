@@ -123,7 +123,7 @@ alrimTalkInfo = {useYn: 'N',
  - 응답 형식 : "data":[{"id": ${매니저 키}, "name":${매니저 이름, string}, "color":${매니저 색깔, string, #RRGGBB}}]
 
 **4-5. 로고 파일 업로드**
- - 요청 위치 : "upload logo", 데이터 : javascript file object
+ - 요청 위치 : "upload logo", 데이터 : **{fileData:${arraybuffer 이미지}, fileName:${파일이름, string}}**
  - 응답 형식 : "data":{logo:${로고파일 경로, string}}
 
 (서버 구현 완료)5.비밀번호 변경(클라이언트 완료)
