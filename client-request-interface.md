@@ -40,7 +40,7 @@
   * 네이버/카카오 아이디로 로그인/회원가입 : 네이버/카카오로부터 제공받은 정보를 전달함, 이미 로그인 된 상태에서는 보내지 않는다. 그런 경우는 41번 참조
   * 데이터: {snsLinkId: ${SNS에서 부여한 id, string}, snsType: ${SNS 종류(KAKAO, NAVER), string}, snsEmail: ${SNS email, string, optional} }
   * 이미 로그인 되어있는 상태에서 연동하는 경우 응답: /로 redirect
-  * 회원가입이 되있는 경우 응답: 로그인 처리 후 status 200으로 응답
+  * 회원가입이 되있는 경우 응답: 로그인 처리 후 {"status": "200"}
   * 회원가입이 되어있지 않은 사용자에 대한 응답: {"status": "200", "sns": {snsType: ${sns 종류(NAVER, KAKAO), string}, snsLinkId: ${SNS에서 부여한 id, string}, snsEmail: ${SNS email(회원가입 화면의 email input에 채워질 데이터), string}}}
 
 **6. /naver_link**
