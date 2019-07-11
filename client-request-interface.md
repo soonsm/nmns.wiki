@@ -77,7 +77,7 @@
 
 **2.(서버구현완료) NoShow 등록**
 
- - 요청 위치 : "add noshow", 데이터 : {"id":${노쇼 ID, string}, "contact":${고객 모바일, string}, "name":${고객 이름, string, optional},"noShowCase":${매장 코멘트, string, optional}, "date":${노쇼 날짜, string, YYYYMMDD}, **"scheduleId":${예약 아이디, string, optional}**}
+ - 요청 위치 : "add noshow", 데이터 : {"id":${노쇼 ID, string}, "contact":${고객 모바일, string}, "name":${고객 이름, string, optional},"noShowCase":${매장 코멘트, string, optional}, "date":${노쇼 날짜, string, YYYYMMDD}}
  - 응답 형식 : "data":{"id":${노쇼 ID(요청한대로), string}, "contact":${고객 모바일(요청한대로), string}, "name":${등록한 고객 이름, string, optional}, "noShowCount": ${노쇼 카운트}, "date":${날짜, string, YYYYMMDD}]}
 
 
