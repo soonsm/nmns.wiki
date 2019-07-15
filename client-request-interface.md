@@ -303,7 +303,7 @@ alrimTalkInfo = {useYn: 'N',
 
 35. 매출 조회(카드매출/현금매출/멤버십 적립)
  - 요청 위치 : 'get sales list', 데이터 : {'start':${조회 시작일(YYYYMMDD), string}, 'end':${조회 종료일(YYYYMMDD), string}, 
-'customerName': ${고객이름(특정 고객에 대해서 조회 할 때), string, optional},
+'name': ${고객이름(특정 고객에 대해서 조회 할 때), string, optional},
 'customerId': ${고객아이디(특정 고객에 대해서 조회 할 때), string, optional}, 'item': ${시술 내용, string, optional},
 'scheduleId' : ${매출과 연관된 예약 아이디, string, optional},
 'paymentList': ${조회에 포함 할 결제수단 리스트, list[string], optional, 값: CASH, CARD, MEMBERSHIP, optional},
