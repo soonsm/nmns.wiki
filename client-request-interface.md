@@ -1,6 +1,9 @@
 # HTTP
 ## GET
-1. /
+0. /
+  노쇼 조회 페이지
+  - 데이터: {noShowCount: 등록된 총 노쇼 개수, searchCount: 노쇼 조회 수, visitCount: 사용자 방문 횟수(처음 방문시 1), addNoShowCount: 사용자의 노쇼 등록 횟 수}
+1. /home
   메인 페이지(캘린더)로 이동
   - 데이터: {user: 사용자 객체, kakaotalk: 카카오톡 아이디, tips: 팁, logoUrl: 로고 이미지 URL}
 2. /index
